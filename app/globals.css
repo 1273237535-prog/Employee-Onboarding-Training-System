@@ -6,7 +6,11 @@
   --text: #18211f;
   --muted: #68736f;
   --soft: #8b9692;
-  --blue: #2563eb;
+  --brand-pink: #FE4A72;
+  --brand-coral: #FD7175;
+  --brand-blush: #FFC3EB;
+  --brand-lavender: #A8AEEE;
+  --blue: var(--brand-pink);
   --green: #15803d;
   --teal: #0f766e;
   --amber: #b45309;
@@ -68,6 +72,14 @@ button {
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
+  letter-spacing: 0;
+}
+
+.brand-slogan {
+  margin: 0 0 4px;
+  color: var(--brand-pink);
+  font-size: 13px;
+  font-weight: 800;
   letter-spacing: 0;
 }
 
@@ -167,8 +179,8 @@ p {
 
 .status-pill.current,
 .status-pill.in_progress {
-  background: #e8f0ff;
-  color: var(--blue);
+  background: #fff0f4;
+  color: var(--brand-pink);
 }
 
 .status-pill.needs_attention,
@@ -200,7 +212,7 @@ p {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--green), var(--blue));
+  background: linear-gradient(90deg, var(--brand-pink), var(--brand-lavender));
 }
 
 .metric-grid {
@@ -244,7 +256,7 @@ p {
 }
 
 .primary-button {
-  background: var(--text);
+  background: var(--brand-pink);
   color: #fff;
 }
 
@@ -307,8 +319,8 @@ p {
 
 .checkpoint-marker.current,
 .checkpoint-marker.in_progress {
-  background: #e8f0ff;
-  color: var(--blue);
+  background: #fff0f4;
+  color: var(--brand-pink);
 }
 
 .checkpoint-title {
@@ -434,8 +446,8 @@ p {
 }
 
 .answer-option[aria-pressed='true'] {
-  border-color: var(--blue);
-  background: #eef4ff;
+  border-color: var(--brand-pink);
+  background: #fff0f4;
 }
 
 .answer-key {
@@ -465,7 +477,7 @@ p {
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  background: conic-gradient(var(--green) var(--score), #e7ebe8 0);
+  background: conic-gradient(var(--brand-pink) var(--score), #f1e6ed 0);
   color: var(--text);
 }
 
@@ -529,6 +541,17 @@ p {
   margin-top: 16px;
 }
 
+.coverage-strip,
+.coverage-cell {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coverage-strip {
+  margin-top: 10px;
+}
+
 .admin-toolbar {
   margin-bottom: 14px;
 }
@@ -564,7 +587,7 @@ p {
 }
 
 .content-audit-table {
-  min-width: 1120px;
+  min-width: 1260px;
 }
 
 .admin-table th,

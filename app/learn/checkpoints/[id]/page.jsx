@@ -8,6 +8,9 @@ export const dynamic = 'force-dynamic';
 
 const moduleLabels = {
   culture: '企业文化学习',
+  brand_business: '品牌业务学习',
+  operating_principles: '做事原则学习',
+  user_service: '用户服务学习',
   learning_ecosystem: '学习生态学习',
   final: '综合通关',
 };

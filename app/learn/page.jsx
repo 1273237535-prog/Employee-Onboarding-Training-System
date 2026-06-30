@@ -1,12 +1,15 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, ChevronRight, Clock3, LockKeyhole, Map, ShieldCheck } from 'lucide-react';
-import { getStatusLabel } from '@/src/lib/learning-model.mjs';
+import { brandUi, getStatusLabel } from '@/src/lib/learning-model.mjs';
 import { getServerLearningService } from '@/src/lib/server-learning-service.mjs';
 
 export const dynamic = 'force-dynamic';
 
 const moduleLabels = {
   culture: '企业文化',
+  brand_business: '品牌业务',
+  operating_principles: '做事原则',
+  user_service: '用户服务',
   learning_ecosystem: '学习生态',
   final: '综合通关',
 };
@@ -27,6 +30,7 @@ export default async function LearnPage() {
       <header className="mobile-header">
         <div>
           <p className="eyebrow">钉钉 H5 微应用</p>
+          <p className="brand-slogan">{brandUi.slogan}</p>
           <h1 className="page-title">今天的学习任务</h1>
           <p className="page-copy">
             {home.learner.name} · {home.learner.department} · 导师 {home.learner.mentor}

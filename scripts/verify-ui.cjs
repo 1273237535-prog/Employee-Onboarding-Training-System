@@ -26,49 +26,47 @@ async function main() {
   });
 
   await mobile.goto(`${baseUrl}/learn`, { waitUntil: 'networkidle' });
+  await mobile.getByText('始于2008 · 让性更美好').waitFor();
   await mobile.getByText('今天的学习任务').waitFor();
   await mobile.getByText('企业文化').first().waitFor();
   await mobile.getByText('学习生态').first().waitFor();
   await checkNoOverlay(mobile, '/learn mobile', results);
 
-  await mobile.goto(`${baseUrl}/learn/checkpoints/mission-vision-values`, { waitUntil: 'networkidle' });
+  await mobile.goto(`${baseUrl}/learn/checkpoints/why-exist`, { waitUntil: 'networkidle' });
   await mobile.getByText('学习材料').waitFor();
   await mobile.getByText('企业文化学习').waitFor();
   await mobile.getByText('资料来源').waitFor();
-  await checkNoOverlay(mobile, '/learn/checkpoints/mission-vision-values mobile', results);
+  await checkNoOverlay(mobile, '/learn/checkpoints/why-exist mobile', results);
 
-  await mobile.goto(`${baseUrl}/learn/checkpoints/mission-vision-values/quiz`, { waitUntil: 'networkidle' });
+  await mobile.goto(`${baseUrl}/learn/checkpoints/why-exist/quiz`, { waitUntil: 'networkidle' });
   await mobile.getByText('企业文化测验').waitFor();
   await mobile.getByRole('button', { name: /让性更健康/ }).click();
   await mobile.getByRole('button', { name: /不是单纯销售额第一/ }).click();
-  await mobile.getByRole('button', { name: /平常心/ }).click();
-  await mobile.getByRole('button', { name: /做正确的事/ }).click();
-  await mobile.getByRole('button', { name: /不占便宜/ }).click();
+  await mobile.getByRole('button', { name: /拒绝用羞耻感换转化/ }).click();
   await mobile.getByRole('button', { name: '提交测验', exact: true }).click();
   await mobile.getByRole('button', { name: /确认提交/ }).click();
   await mobile.waitForURL('**/learn/results/attempt-*', { timeout: 10000 });
   await mobile.getByText('已达标，关卡通过').waitFor();
   await checkNoOverlay(mobile, 'quiz submit result mobile', results);
 
-  await mobile.goto(`${baseUrl}/learn/checkpoints/learning-ecosystem`, { waitUntil: 'networkidle' });
+  await mobile.goto(`${baseUrl}/learn/checkpoints/learn-collaborate`, { waitUntil: 'networkidle' });
   await mobile.getByText('学习生态学习').waitFor();
   await mobile.getByText('内容待业务确认').waitFor();
-  await mobile.getByRole('heading', { name: '资料入口' }).waitFor();
-  await mobile.getByRole('heading', { name: '导师机制与复盘动作' }).waitFor();
-  await checkNoOverlay(mobile, '/learn/checkpoints/learning-ecosystem mobile', results);
+  await mobile.getByRole('heading', { name: '培训与考试要求' }).waitFor();
+  await mobile.getByRole('heading', { name: '会议与周报复盘' }).waitFor();
+  await checkNoOverlay(mobile, '/learn/checkpoints/learn-collaborate mobile', results);
 
-  await mobile.goto(`${baseUrl}/learn/checkpoints/learning-ecosystem/quiz`, { waitUntil: 'networkidle' });
-  await mobile.getByText('学习生态测验').waitFor();
-  await mobile.getByRole('button', { name: /跳过材料/ }).click();
-  await mobile.getByRole('button', { name: /已完成的关卡/ }).click();
-  await mobile.getByRole('button', { name: /下一步动作/ }).click();
-  await mobile.getByRole('button', { name: /只看最后一次口头确认/ }).click();
+  await mobile.goto(`${baseUrl}/learn/checkpoints/why-exist/quiz`, { waitUntil: 'networkidle' });
+  await mobile.getByText('企业文化测验').waitFor();
+  await mobile.getByRole('button', { name: /成为销售额最高/ }).click();
+  await mobile.getByRole('button', { name: /规模最大就可以忽略/ }).click();
+  await mobile.getByRole('button', { name: /只要能冲榜/ }).click();
   await mobile.getByRole('button', { name: '提交测验', exact: true }).click();
   await mobile.getByRole('button', { name: /确认提交/ }).click();
   await mobile.waitForURL('**/learn/results/attempt-*', { timeout: 10000 });
   await mobile.getByText('未达标').waitFor();
   await mobile.getByText('错题反馈').waitFor();
-  await checkNoOverlay(mobile, 'learning ecosystem failed result mobile', results);
+  await checkNoOverlay(mobile, 'why-exist failed result mobile', results);
   await mobile.close();
 
   const desktop = await browser.newPage({ viewport: { width: 1366, height: 900 } });
@@ -82,9 +80,12 @@ async function main() {
   await desktop.getByText('最近分').waitFor();
   await desktop.getByText('尝试').waitFor();
   await desktop.getByText('内容审核视角').waitFor();
+  await desktop.getByLabel('内容覆盖维度').waitFor();
+  await desktop.getByText('品牌业务').first().waitFor();
+  await desktop.getByText('性健康基础').first().waitFor();
   await desktop.getByText('待钉钉原文').waitFor();
   await desktop.getByText('暂不上线').first().waitFor();
-  await desktop.getByText(/缺正式学习生态手册/).waitFor();
+  await desktop.getByText(/学习生态与学习地图缺正式原文/).waitFor();
   await desktop.getByLabel('搜索学员').fill('李');
   await desktop.getByRole('button', { name: /查看/ }).click();
   await desktop.getByRole('dialog', { name: /李若晴/ }).waitFor();

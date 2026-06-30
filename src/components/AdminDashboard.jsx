@@ -23,6 +23,9 @@ const statusOptions = [
 
 const moduleLabels = {
   culture: '企业文化',
+  brand_business: '品牌业务',
+  operating_principles: '做事原则',
+  user_service: '用户服务',
   learning_ecosystem: '学习生态',
   final: '综合通关',
 };
@@ -256,6 +259,13 @@ export function AdminDashboard({ dashboard }) {
                 已审核 {dashboard.contentAudit.summary.reviewedCount} 关 · 待确认{' '}
                 {dashboard.contentAudit.summary.pendingCount} 关 · 暂不上线 {dashboard.contentAudit.summary.blockedCount} 关
               </p>
+              <div className="coverage-strip" aria-label="内容覆盖维度">
+                {dashboard.contentAudit.summary.coverageAreas.map((area) => (
+                  <span className="status-pill current" key={area}>
+                    {area}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -265,6 +275,7 @@ export function AdminDashboard({ dashboard }) {
                 <tr>
                   <th>关卡</th>
                   <th>来源</th>
+                  <th>覆盖维度</th>
                   <th>审核状态</th>
                   <th>上线状态</th>
                   <th>题量</th>
@@ -284,6 +295,15 @@ export function AdminDashboard({ dashboard }) {
                       <div className="learner-name">
                         <strong>{item.sourceTitle}</strong>
                         <span>{item.sourcePath}</span>
+                      </div>
+                    </td>
+                    <td>
+                      <div className="coverage-cell">
+                        {item.coverageAreas.map((area) => (
+                          <span className="status-pill" key={area}>
+                            {area}
+                          </span>
+                        ))}
                       </div>
                     </td>
                     <td>

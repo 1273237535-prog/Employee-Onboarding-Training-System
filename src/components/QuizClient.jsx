@@ -10,6 +10,9 @@ function optionLetter(index) {
 
 const moduleLabels = {
   culture: '企业文化测验',
+  brand_business: '品牌业务测验',
+  operating_principles: '做事原则测验',
+  user_service: '用户服务测验',
   learning_ecosystem: '学习生态测验',
   final: '综合通关测验',
 };
