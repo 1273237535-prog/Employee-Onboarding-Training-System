@@ -22,7 +22,7 @@ export function generateStaticParams() {
 function MaterialBlock({ block }) {
   if (block.type === 'keypoints') {
     return (
-      <article className="material-block">
+      <article className="material-block content-card">
         <h3>{block.title}</h3>
         <ul>
           {block.points.map((point) => (
@@ -35,7 +35,7 @@ function MaterialBlock({ block }) {
 
   if (block.type === 'steps') {
     return (
-      <article className="material-block">
+      <article className="material-block content-card">
         <h3>{block.title}</h3>
         <ol>
           {block.steps.map((step) => (
@@ -48,7 +48,7 @@ function MaterialBlock({ block }) {
 
   if (block.type === 'source') {
     return (
-      <article className="material-block">
+      <article className="material-block content-card">
         <h3>{block.title}</h3>
         {block.href ? (
           <a className="source-link" href={block.href} target="_blank" rel="noreferrer">
@@ -67,7 +67,7 @@ function MaterialBlock({ block }) {
   }
 
   return (
-    <article className="material-block">
+    <article className="material-block content-card">
       <h3>{block.title}</h3>
       <p>{block.body}</p>
     </article>
@@ -88,7 +88,18 @@ export default async function CheckpointPage({ params }) {
   const isContentBlocked = checkpoint.review?.publishStatus === 'blocked';
 
   return (
-    <main className="mobile-page">
+    <main className="mobile-page phone-shell">
+      <div className="phone-status" aria-hidden="true">
+        <span>9:41</span>
+        <span className="phone-signal">● ●</span>
+      </div>
+      <div className="h5-topbar">
+        <span className="h5-title">
+          <img src="/brand/zqf-icon-clean.png" alt="" />
+          关卡详情
+        </span>
+      </div>
+
       <header className="mobile-header">
         <Link className="ghost-button" href="/learn">
           <ArrowLeft size={18} aria-hidden="true" />
@@ -99,7 +110,7 @@ export default async function CheckpointPage({ params }) {
         </span>
       </header>
 
-      <section className="panel detail-hero">
+      <section className="hero-card detail-hero">
         <div className="task-topline">
           <span className="status-pill current">{moduleLabels[checkpoint.moduleType] ?? '学习模块'}</span>
           <span className="status-pill">
@@ -140,7 +151,7 @@ export default async function CheckpointPage({ params }) {
         </div>
       </section>
 
-      <section className="material-block" style={{ marginTop: 14 }}>
+      <section className="material-block content-card" style={{ marginTop: 14 }}>
         <h3>
           <MessageSquareText size={16} aria-hidden="true" /> 测验说明
         </h3>

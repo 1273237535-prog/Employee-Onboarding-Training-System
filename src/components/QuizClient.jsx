@@ -72,7 +72,18 @@ export function QuizClient({ checkpoint }) {
   }
 
   return (
-    <main className="mobile-page">
+    <main className="mobile-page phone-shell">
+      <div className="phone-status" aria-hidden="true">
+        <span>9:41</span>
+        <span className="phone-signal">● ●</span>
+      </div>
+      <div className="h5-topbar">
+        <span className="h5-title">
+          <img src="/brand/zqf-icon-clean.png" alt="" />
+          关卡考试
+        </span>
+      </div>
+
       <header className="mobile-header">
         <button className="ghost-button" type="button" onClick={() => router.push(`/learn/checkpoints/${checkpoint.id}`)}>
           <ArrowLeft size={18} aria-hidden="true" />
@@ -83,7 +94,7 @@ export function QuizClient({ checkpoint }) {
         </span>
       </header>
 
-      <section className="task-panel">
+      <section className="exam-header task-panel">
         <span className="status-pill current">
           <ClipboardCheck size={14} aria-hidden="true" />
           {moduleLabels[checkpoint.moduleType] ?? '关卡测验'}
@@ -101,7 +112,7 @@ export function QuizClient({ checkpoint }) {
 
       <section className="question-list" aria-label="测验题目" style={{ marginTop: 14 }}>
         {questions.map((question, questionIndex) => (
-          <article className="quiz-card" key={question.id}>
+          <article className="question-card quiz-card" key={question.id}>
             <div className="task-topline" style={{ marginBottom: 8 }}>
               <span className="status-pill">第 {questionIndex + 1} 题</span>
               <span className="status-pill">{question.type === 'multiple' ? '多选' : '单选'}</span>

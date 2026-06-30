@@ -43,7 +43,7 @@ const publishStatusLabels = {
 
 function SummaryCard({ icon: Icon, label, value, tone }) {
   return (
-    <div className="metric-card">
+    <div className="metric-card kpi-card">
       <div className={`status-pill ${tone}`} style={{ width: 'fit-content', marginBottom: 10 }}>
         <Icon size={14} aria-hidden="true" />
         {label}
@@ -129,8 +129,25 @@ export function AdminDashboard({ dashboard }) {
   }, [dashboard.learners, query, status]);
 
   return (
-    <main className="desktop-page">
-      <div className="desktop-shell">
+    <main className="desktop-page admin-app-shell">
+      <div className="admin-dashboard-layout">
+        <aside className="admin-sidebar" aria-label="后台导航">
+          <div className="admin-logo">
+            <img src="/brand/zqf-icon-clean.png" alt="" />
+            <span>醉清风培训后台</span>
+          </div>
+          <nav>
+            <a className="is-active" href="#learner-table-title">
+              数据看板
+            </a>
+            <a href="#learner-table-title">学员明细</a>
+            <a href="#content-audit-title">内容审核</a>
+            <a href="/learn">新人端预览</a>
+          </nav>
+        </aside>
+
+        <div className="admin-main">
+          <div className="desktop-shell">
         <header className="desktop-header">
           <div>
             <p className="eyebrow">管理端</p>
@@ -142,7 +159,7 @@ export function AdminDashboard({ dashboard }) {
           </a>
         </header>
 
-        <section className="summary-grid" aria-label="学习结果摘要">
+        <section className="summary-grid dashboard-grid" aria-label="学习结果摘要">
           <SummaryCard icon={Users} label="总人数" value={dashboard.summary.totalLearners} tone="" />
           <SummaryCard icon={CheckCircle2} label="已通关" value={dashboard.summary.completedLearners} tone="passed" />
           <SummaryCard icon={BarChart3} label="完成率" value={`${dashboard.summary.completionRate}%`} tone="in_progress" />
@@ -150,7 +167,7 @@ export function AdminDashboard({ dashboard }) {
           <SummaryCard icon={AlertTriangle} label="需跟进" value={dashboard.summary.atRiskLearners} tone="needs_attention" />
         </section>
 
-        <section className="admin-panel" aria-labelledby="learner-table-title">
+        <section className="admin-panel table-panel" aria-labelledby="learner-table-title">
           <div className="admin-toolbar">
             <div>
               <h2 className="section-title" id="learner-table-title" style={{ margin: 0 }}>
@@ -249,7 +266,7 @@ export function AdminDashboard({ dashboard }) {
           )}
         </section>
 
-        <section className="admin-panel content-audit-panel" aria-labelledby="content-audit-title">
+        <section className="admin-panel content-audit-panel table-panel" aria-labelledby="content-audit-title">
           <div className="admin-toolbar">
             <div>
               <h2 className="section-title" id="content-audit-title" style={{ margin: 0 }}>
@@ -329,6 +346,8 @@ export function AdminDashboard({ dashboard }) {
             </table>
           </div>
         </section>
+          </div>
+        </div>
       </div>
 
       <LearnerDrawer learner={selectedLearner} onClose={() => setSelectedLearner(null)} />

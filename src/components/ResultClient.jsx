@@ -8,7 +8,18 @@ export function ResultClient({ initialAttempt }) {
   const scoreStyle = { '--score': `${attempt.score}%` };
 
   return (
-    <main className="mobile-page">
+    <main className="mobile-page phone-shell">
+      <div className="phone-status" aria-hidden="true">
+        <span>9:41</span>
+        <span className="phone-signal">● ●</span>
+      </div>
+      <div className="h5-topbar">
+        <span className="h5-title">
+          <img src="/brand/zqf-icon-clean.png" alt="" />
+          通关结果
+        </span>
+      </div>
+
       <header className="mobile-header">
         <Link className="ghost-button" href="/learn">
           <ArrowLeft size={18} aria-hidden="true" />
@@ -19,7 +30,7 @@ export function ResultClient({ initialAttempt }) {
         </span>
       </header>
 
-      <section className="result-panel">
+      <section className="result-card result-panel">
         <div className="result-summary">
           <div>
             <p className="eyebrow">{attempt.checkpointTitle}</p>
@@ -36,15 +47,15 @@ export function ResultClient({ initialAttempt }) {
           </div>
         </div>
         <div className="metric-grid">
-          <div className="metric-card">
+          <div className="metric-card stat-card">
             <strong>{attempt.passScore}</strong>
             <span>达标线</span>
           </div>
-          <div className="metric-card">
+          <div className="metric-card stat-card">
             <strong>{attempt.incorrectAnswers.length}</strong>
             <span>待复习</span>
           </div>
-          <div className="metric-card">
+          <div className="metric-card stat-card">
             <strong>{attempt.submittedAt}</strong>
             <span>提交时间</span>
           </div>
@@ -68,7 +79,7 @@ export function ResultClient({ initialAttempt }) {
             ))}
           </ul>
         ) : (
-          <div className="material-block">
+          <div className="material-block content-card">
             <h3>
               <Trophy size={17} aria-hidden="true" /> 本关已通过
             </h3>

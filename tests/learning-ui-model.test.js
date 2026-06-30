@@ -1,8 +1,14 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
 
 async function loadModel() {
   return import('../src/lib/learning-model.mjs');
+}
+
+function readWorkspaceFile(relativePath) {
+  return fs.readFileSync(path.join(__dirname, '..', relativePath), 'utf8');
 }
 
 function assertReviewMeta(review) {
@@ -207,4 +213,62 @@ test('admin dashboard summarizes learners and keeps per-checkpoint detail', asyn
       assert.equal(checkpoint.title, expectedTitles.get(checkpoint.checkpointId));
     }
   }
+});
+
+test('prototype brand assets are available to Next pages', () => {
+  for (const asset of ['public/brand/zqf-logo-black.png', 'public/brand/zqf-icon-clean.png']) {
+    const filePath = path.join(__dirname, '..', asset);
+    assert.equal(fs.existsSync(filePath), true, `${asset} should be extracted from the approved UI prototype`);
+    assert.equal(fs.statSync(filePath).size > 1000, true, `${asset} should not be an empty placeholder`);
+  }
+});
+
+test('learner pages use the approved prototype mobile H5 visual structure', () => {
+  const learnPage = readWorkspaceFile('app/learn/page.jsx');
+  const checkpointPage = readWorkspaceFile('app/learn/checkpoints/[id]/page.jsx');
+  const quizClient = readWorkspaceFile('src/components/QuizClient.jsx');
+  const resultClient = readWorkspaceFile('src/components/ResultClient.jsx');
+  const css = readWorkspaceFile('app/globals.css');
+  const learnerUi = [learnPage, checkpointPage, quizClient, resultClient, css].join('\n');
+
+  for (const token of [
+    '/brand/zqf-logo-black.png',
+    '/brand/zqf-icon-clean.png',
+    'phone-shell',
+    'h5-topbar',
+    'hero-card',
+    'quick-actions',
+    'stat-card',
+    'h5-tabbar',
+    'exam-header',
+    'question-card',
+    'result-card',
+  ]) {
+    assert.match(learnerUi, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+
+  assert.match(css, /#ff5070/i);
+  assert.match(css, /#ee365f/i);
+});
+
+test('admin dashboard uses the approved prototype web dashboard visual language', () => {
+  const adminDashboard = readWorkspaceFile('src/components/AdminDashboard.jsx');
+  const css = readWorkspaceFile('app/globals.css');
+  const adminUi = `${adminDashboard}\n${css}`;
+
+  for (const token of [
+    '/brand/zqf-icon-clean.png',
+    'admin-app-shell',
+    'admin-sidebar',
+    'admin-logo',
+    'dashboard-grid',
+    'kpi-card',
+    'table-panel',
+    'coverage-strip',
+  ]) {
+    assert.match(adminUi, new RegExp(token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+
+  assert.match(css, /#ff5070/i);
+  assert.match(css, /#ee365f/i);
 });
