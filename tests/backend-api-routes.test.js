@@ -57,3 +57,33 @@ test("formal learning flow no longer stores attempts in browser sessionStorage",
   assert.equal(combined.includes("sessionStorage"), false);
   assert.equal(combined.includes("local-latest"), false);
 });
+
+test("checkpoint route handlers delegate to the dynamic server learning service", () => {
+  const routesToCheck = [
+    "app/api/learn/home/route.js",
+    "app/api/checkpoints/[id]/route.js",
+    "app/api/checkpoints/[id]/quiz/route.js",
+    "app/api/checkpoints/[id]/attempts/route.js",
+    "app/api/attempts/[id]/route.js",
+    "app/api/admin/dashboard/route.js",
+  ];
+
+  for (const relativePath of routesToCheck) {
+    const source = fs.readFileSync(path.join(rootDir, relativePath), "utf8");
+    assert.match(source, /getServerLearningService/);
+    assert.doesNotMatch(source, /slice\s*\(\s*0\s*,\s*6\s*\)/);
+  }
+});
+
+test("checkpoint pages generate paths from the shared seven-checkpoint model", () => {
+  const pagesToCheck = [
+    "app/learn/checkpoints/[id]/page.jsx",
+    "app/learn/checkpoints/[id]/quiz/page.jsx",
+  ];
+
+  for (const relativePath of pagesToCheck) {
+    const source = fs.readFileSync(path.join(rootDir, relativePath), "utf8");
+    assert.match(source, /learningMap\.checkpoints\.map/);
+    assert.doesNotMatch(source, /slice\s*\(\s*0\s*,\s*6\s*\)/);
+  }
+});

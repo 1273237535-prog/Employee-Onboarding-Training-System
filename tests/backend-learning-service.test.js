@@ -114,6 +114,134 @@ function buildState() {
   };
 }
 
+const SEEDED_CHECKPOINT_IDS = [
+  "who-is-zqf",
+  "why-exist",
+  "how-we-work",
+  "what-not-to-do",
+  "serve-users",
+  "learn-collaborate",
+  "scenario-final-gate",
+];
+
+async function buildSeededService(options = {}) {
+  const backend = await loadBackend();
+  const { buildInitialLearningState } = await import("../src/lib/learning-seed.mjs");
+  const state = buildInitialLearningState();
+
+  if (typeof options.prepareState === "function") {
+    options.prepareState(state);
+  }
+
+  const store = backend.createMemoryLearningStore(state);
+  const service = backend.createLearningService({
+    idFactory: options.idFactory,
+    now: options.now,
+    store,
+    user: { id: "user-chen", name: "Seed Learner" },
+  });
+
+  return { ...backend, service, state, store };
+}
+
+function coverageAreasFromState(state) {
+  return [...new Set(state.map.checkpoints.flatMap((checkpoint) => checkpoint.coverageAreas))].sort();
+}
+
+test("seeded backend home and admin dashboard stay aligned with the seven checkpoint model", async () => {
+  const { service, state } = await buildSeededService();
+
+  const home = await service.getLearningHome();
+  const dashboard = await service.getAdminDashboard();
+
+  assert.deepEqual(
+    home.map.checkpoints.map((checkpoint) => checkpoint.id),
+    SEEDED_CHECKPOINT_IDS,
+  );
+  assert.equal(home.progress.totalCount, 7);
+  assert.equal(dashboard.contentAudit.summary.totalCheckpoints, 7);
+  assert.deepEqual(
+    [...dashboard.contentAudit.summary.coverageAreas].sort(),
+    coverageAreasFromState(state),
+  );
+  for (const learner of dashboard.learners) {
+    assert.equal(learner.checkpoints.length, 7);
+  }
+});
+
+test("seeded backend exposes all seven checkpoint details and unlocked quizzes without answer leakage", async () => {
+  const { service, state } = await buildSeededService();
+
+  for (const checkpoint of state.map.checkpoints) {
+    const detail = await service.getCheckpoint(checkpoint.id);
+    assert.equal(detail.id, checkpoint.id);
+    assert.deepEqual(detail.coverageAreas, checkpoint.coverageAreas);
+  }
+
+  const unlockedQuizIds = ["who-is-zqf", "why-exist"];
+  for (const checkpointId of unlockedQuizIds) {
+    const quiz = await service.getQuiz(checkpointId);
+    assert.ok(quiz.quiz.questions.length > 0);
+    for (const question of quiz.quiz.questions) {
+      assert.equal("answer" in question, false);
+      assert.equal("explanation" in question, false);
+    }
+  }
+});
+
+test("seeded backend keeps pending and blocked review risk visible in admin content audit", async () => {
+  const { service } = await buildSeededService();
+
+  const dashboard = await service.getAdminDashboard();
+  const auditById = Object.fromEntries(
+    dashboard.contentAudit.checkpoints.map((checkpoint) => [checkpoint.checkpointId, checkpoint]),
+  );
+
+  assert.equal(auditById["learn-collaborate"].reviewStatus, "pending_source_confirmation");
+  assert.equal(auditById["learn-collaborate"].publishStatus, "blocked");
+  assert.equal(auditById["learn-collaborate"].riskLevel, "blocked");
+  assert.equal(auditById["how-we-work"].reviewStatus, "pending_content_review");
+  assert.equal(auditById["how-we-work"].publishStatus, "blocked");
+  assert.equal(auditById["scenario-final-gate"].reviewStatus, "pending_content_review");
+  assert.equal(auditById["scenario-final-gate"].publishStatus, "blocked");
+});
+
+test("seeded backend attempt scoring unlocks through the expanded seven checkpoint map", async () => {
+  const { service } = await buildSeededService({
+    idFactory: () => "attempt-seven-model",
+    now: () => new Date("2026-06-30T08:00:00.000Z"),
+    prepareState(state) {
+      state.progressByUser["user-chen"] = state.map.checkpoints.map((checkpoint, index) => ({
+        checkpointId: checkpoint.id,
+        status: index === 0 ? "in_progress" : "locked",
+        score: null,
+        attempts: 0,
+        completedAt: null,
+      }));
+      state.attempts = [];
+    },
+  });
+  const firstCheckpoint = await service.getCheckpoint("who-is-zqf");
+  const selections = Object.fromEntries(
+    firstCheckpoint.quiz.questions.map((question) => [question.id, [...question.answer].reverse()]),
+  );
+
+  const result = await service.submitAttempt("who-is-zqf", selections);
+  const saved = await service.getAttempt("attempt-seven-model");
+  const home = await service.getLearningHome();
+  const dashboard = await service.getAdminDashboard();
+  const currentLearner = dashboard.learners.find((learner) => learner.id === "user-chen");
+
+  assert.equal(result.score, 100);
+  assert.equal(result.passed, true);
+  assert.equal(saved.id, "attempt-seven-model");
+  assert.equal(home.progress.totalCount, 7);
+  assert.equal(home.progress.checkpoints[0].progress.status, "passed");
+  assert.equal(home.progress.checkpoints[1].progress.status, "in_progress");
+  assert.equal(home.progress.checkpoints[6].progress.status, "locked");
+  assert.equal(currentLearner.checkpoints.length, 7);
+});
+
 test("quiz payload hides correct answers before submit", async () => {
   const { createLearningService, createMemoryLearningStore } = await loadBackend();
   const service = createLearningService({
