@@ -81,6 +81,8 @@ function collectRepoFacts(rootDir) {
   const deployRunbook = readText(path.join(rootDir, "docs", "部署与回滚验收指南.md"));
   const healthRoute = readText(path.join(rootDir, "app", "api", "health", "route.js"));
   const deploymentSmokeScript = readText(path.join(rootDir, "scripts", "deployment-smoke.cjs"));
+  const localFirstVersionScript = readText(path.join(rootDir, "scripts", "local-first-version-check.cjs"));
+  const previewRunbook = readText(path.join(rootDir, "docs", "实时预览入口.md"));
 
   return {
     appAndSrcText,
@@ -107,6 +109,7 @@ function collectRepoFacts(rootDir) {
     hasDeploymentRunbook: fileExists(path.join(rootDir, "docs", "部署与回滚验收指南.md")),
     hasHealthRoute: fileExists(path.join(rootDir, "app", "api", "health", "route.js")),
     hasDeploymentSmokeScript: fileExists(path.join(rootDir, "scripts", "deployment-smoke.cjs")),
+    hasLocalFirstVersionScript: fileExists(path.join(rootDir, "scripts", "local-first-version-check.cjs")),
     hasDingtalkFetcher: fileExists(path.join(rootDir, "tools", "dingtalk-doc-fetcher", "cli.js")),
     hasObsidianSync: fileExists(
       path.join(rootDir, "tools", "dingtalk-doc-fetcher", "lib", "obsidian-sync.js")
@@ -128,6 +131,20 @@ function collectRepoFacts(rootDir) {
       deploymentSmokeScript.includes("/api/health") &&
       deploymentSmokeScript.includes("/api/learn/home") &&
       deploymentSmokeScript.includes("/api/admin/dashboard"),
+    localFirstVersionChecksFixedEntrypoints:
+      localFirstVersionScript.includes("http://127.0.0.1:3000") &&
+      localFirstVersionScript.includes("/learn") &&
+      localFirstVersionScript.includes("/admin") &&
+      localFirstVersionScript.includes("/api/health") &&
+      localFirstVersionScript.includes("/api/learn/home") &&
+      localFirstVersionScript.includes("/api/admin/dashboard"),
+    documentsLocalFirstVersionCheck:
+      previewRunbook.includes("scripts/local-first-version-check.cjs") &&
+      previewRunbook.includes("http://127.0.0.1:3000/learn") &&
+      previewRunbook.includes("http://127.0.0.1:3000/admin") &&
+      previewRunbook.includes("/api/health") &&
+      previewRunbook.includes("/api/learn/home") &&
+      previewRunbook.includes("/api/admin/dashboard"),
     documentsBackupRestore:
       /backup/i.test(deployRunbook) &&
       /restore/i.test(deployRunbook) &&
@@ -291,6 +308,32 @@ function buildBlockers(rootDir, facts) {
     );
   }
 
+  if (
+    !facts.hasLocalFirstVersionScript ||
+    !facts.localFirstVersionChecksFixedEntrypoints ||
+    !facts.documentsLocalFirstVersionCheck
+  ) {
+    blockers.push(
+      makeItem({
+        id: "local-first-version-check-missing",
+        title: "第一版本地交付检查入口缺失",
+        evidence: [
+          facts.hasLocalFirstVersionScript
+            ? "已发现 scripts/local-first-version-check.cjs"
+            : "未发现 scripts/local-first-version-check.cjs",
+          facts.localFirstVersionChecksFixedEntrypoints
+            ? "本地交付检查固定覆盖 3000 预览入口和关键 API"
+            : "本地交付检查未证明覆盖固定 3000 入口、健康检查和关键 API",
+          facts.documentsLocalFirstVersionCheck
+            ? "实时预览文档包含本地第一版验收命令"
+            : "实时预览文档缺少本地第一版验收命令或检查点说明",
+        ],
+        impact: "总控和用户无法用同一个固定入口快速复验第一版本地交付状态。",
+        fix: "补齐 scripts/local-first-version-check.cjs，并在 docs/实时预览入口.md 说明固定 3000 验收命令。",
+      })
+    );
+  }
+
   return blockers;
 }
 
@@ -378,6 +421,7 @@ function runAcceptanceAudit({
       facts.usesDurableSqliteVolume ? "SQLite 生产路径使用持久化 volume" : "SQLite 生产路径持久化证据缺失",
       facts.documentsBackupRestore ? "部署文档包含备份恢复步骤" : "部署文档缺少备份恢复步骤",
       facts.hasHealthRoute && facts.hasDeploymentSmokeScript ? "生产健康检查与部署 smoke 脚本存在" : "生产健康检查或部署 smoke 脚本缺失",
+      facts.hasLocalFirstVersionScript ? "第一版本地交付检查脚本存在" : "第一版本地交付检查脚本缺失",
       `本地钉钉导入资料 ${facts.obsidianDocs.length} 份`,
     ],
     blockers,

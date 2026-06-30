@@ -1,6 +1,6 @@
 ﻿# GitHub 提交与上线门禁
 
-最后更新时间：2026-06-30 11:34（Asia/Shanghai）
+最后更新时间：2026-06-30 12:04（Asia/Shanghai）
 
 ## 目标与边界
 
@@ -14,6 +14,15 @@
 - 不把尚未完成的后端生产 DB、钉钉真实入口、HTTPS/部署写成已通过。
 
 当前总控口径：只要生产 DB、钉钉真实入口、HTTPS/域名、部署回滚、GitHub remote、密钥泄露扫描任一 P0 hard gate 未通过，就不能进入正式上线发布。
+
+
+## 固定预览入口与本地 Git 管理口径
+
+- 第一版本地演示固定入口：新人端 `http://127.0.0.1:3000/learn`，管理端 `http://127.0.0.1:3000/admin`。
+- `pnpm dev` 和 `pnpm preview:dev` 统一使用 `127.0.0.1:3000`，后续验收更新同一个入口，不频繁切换端口。
+- 本地 Git 仓库已初始化，基线提交：`6f058e9 chore: initialize onboarding training system baseline`。
+- 每轮验收通过后，总控先做本地增量 Git 里程碑提交。
+- GitHub remote 仍需用户提供仓库地址；未提供前只做本地 Git 管理，不执行也不宣称已完成 GitHub push。
 
 ## 总控进入 GitHub 提交阶段的判断
 
@@ -36,7 +45,7 @@
 | 钉钉真实入口 | 手机钉钉工作台打开 H5 并完成免登，拿到真实用户身份 | 未通过 | 钉钉线程 + 后端线程 | 手机截图/录屏、后端身份日志、用户 upsert 记录 |
 | HTTPS / 域名 / 权限 | H5 首页、JSAPI 安全域名、可信域名、通讯录/知识库权限可用 | 未通过 | 钉钉线程 | 钉钉后台配置截图、HTTPS 访问结果、权限探测输出 |
 | 部署回滚 | 公司服务器可复现部署，能回滚上一镜像/上一 tag | 未通过 | 后端线程 | `Dockerfile`、`docker-compose.yml`、Nginx/HTTPS 配置、回滚演练记录 |
-| GitHub remote | 工作区是 git repo，remote 指向正确 GitHub 仓库 | 未通过 | 总控 + 后端线程 | `git remote -v`、仓库地址、默认分支策略 |
+| GitHub remote | 本地 Git 已初始化；GitHub remote 指向正确仓库后才允许 push/release | 有条件：本地 Git 已完成，remote 未提供 | 总控 + 用户 | `git log --oneline -1`、`git remote -v`、仓库地址、默认分支策略 |
 | 密钥泄露扫描 | 不提交 `.env*`、AppSecret、DB 密码、token、本地数据文件 | 未通过 | 总控 | `git status --short`、敏感词扫描、`.gitignore` 检查 |
 
 ## 仓库路径

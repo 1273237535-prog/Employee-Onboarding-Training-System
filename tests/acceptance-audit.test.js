@@ -46,7 +46,15 @@ test("acceptance audit applies blocking acceptance gates to the current repo", (
     false
   );
   assert.equal(
+    audit.blockers.some((item) => item.id === "local-first-version-check-missing"),
+    false
+  );
+  assert.equal(
     audit.currentStatus.some((item) => item.includes("健康检查") || item.includes("health")),
+    true
+  );
+  assert.equal(
+    audit.currentStatus.some((item) => item.includes("本地交付") || item.includes("local")),
     true
   );
 });

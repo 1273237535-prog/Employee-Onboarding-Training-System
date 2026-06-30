@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "test": "node --test",
+    "check:local": "node scripts/local-first-version-check.cjs",
     "acceptance:audit": "node scripts/acceptance-audit.cjs"
   },
   "dependencies": {
