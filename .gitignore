@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+data/dev-learning-store.json
+data/dingtalk-docs/
+backups/
+.env*
+!.env.example
+pnpm-debug.log*
+npm-debug.log*
+.next-dev*.log
