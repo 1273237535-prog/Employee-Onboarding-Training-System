@@ -1,6 +1,6 @@
 ﻿# GitHub 提交与上线门禁
 
-最后更新时间：2026-06-30 12:04（Asia/Shanghai）
+最后更新时间：2026-06-30 12:21（Asia/Shanghai）
 
 ## 目标与边界
 
@@ -20,9 +20,9 @@
 
 - 第一版本地演示固定入口：新人端 `http://127.0.0.1:3000/learn`，管理端 `http://127.0.0.1:3000/admin`。
 - `pnpm dev` 和 `pnpm preview:dev` 统一使用 `127.0.0.1:3000`，后续验收更新同一个入口，不频繁切换端口。
-- 本地 Git 仓库已初始化，基线提交：`6f058e9 chore: initialize onboarding training system baseline`。
+- 本地 Git 仓库已初始化，基线提交：`6f058e9 chore: initialize onboarding training system baseline`；第一版验收门禁本地里程碑提交：`6875770 chore: add first-version acceptance gates`。
 - 每轮验收通过后，总控先做本地增量 Git 里程碑提交。
-- GitHub remote 仍需用户提供仓库地址；未提供前只做本地 Git 管理，不执行也不宣称已完成 GitHub push。
+- GitHub remote 仍需用户提供仓库地址；未提供前只做本地 Git 管理，不执行也不宣称已完成 GitHub push。当前固定入口仍为 `http://127.0.0.1:3000/learn` 和 `http://127.0.0.1:3000/admin`。
 
 ## 总控进入 GitHub 提交阶段的判断
 
@@ -37,6 +37,155 @@
 7. 只有当“GitHub 提交门禁”全部通过时，才允许进入 commit/push 阶段。
 8. 只有当“上线 hard gate”全部通过时，才允许打 release tag 和部署上线。
 
+
+## Remote 到位后的执行步骤
+
+本节只说明用户提供 GitHub 仓库地址后的操作顺序，不代表当前已经执行 remote、push、tag 或 release。
+
+当前 Git 状态口径：
+
+- 本地第一版验收门禁里程碑：`6875770 chore: add first-version acceptance gates`。
+- 审计起点工作区应为 clean；执行 push 前必须重新确认 `git status --short` 无输出。
+- GitHub remote 仍待用户提供；未提供前不得执行或宣称 `git push`。
+- 固定本地验收入口：`http://127.0.0.1:3000/learn`、`http://127.0.0.1:3000/admin`。
+
+### 1. 接收并确认用户提供的信息
+
+总控先确认：
+
+- GitHub 仓库 URL，例如 `git@github.com:<owner>/<repo>.git` 或 HTTPS URL。
+- 默认分支策略：直接推 `main`，还是先推工作分支再 PR。
+- 是否创建 release tag：不创建、创建 RC tag、还是等 P0 全部通过后创建生产 tag。
+
+### 2. 添加或校验 remote
+
+只在用户明确提供仓库 URL 后执行：
+
+```powershell
+git remote -v
+# 如果没有 origin：
+git remote add origin <GITHUB_REPO_URL>
+# 如果 origin 已存在但不是用户确认的仓库：
+git remote set-url origin <GITHUB_REPO_URL>
+git remote -v
+```
+
+通过标准：`git remote -v` 只显示用户确认的 GitHub 仓库地址。
+
+### 3. 推送前复验
+
+先确认当前提交和工作区：
+
+```powershell
+git log --oneline -1
+git status --short
+git diff --stat
+git remote -v
+```
+
+必须复验命令：
+
+```powershell
+node --test
+node scripts/acceptance-audit.cjs
+```
+
+固定入口复验需要本地 3000 服务已启动。可在一个 shell 启动：
+
+```powershell
+pnpm dev
+```
+
+再在另一个 shell 执行：
+
+```powershell
+node scripts/local-first-version-check.cjs
+```
+
+如本次推送准备进入部署、RC 或 release tag 阶段，还必须执行：
+
+```powershell
+pnpm build
+```
+
+通过标准：
+
+- `git log --oneline -1` 指向总控准备推送的提交，当前第一版口径为 `6875770 chore: add first-version acceptance gates`。
+- `git status --short` 无输出。
+- `node --test` 全部通过。
+- `node scripts/acceptance-audit.cjs` 无阻断项；有条件通过项必须保留条件说明。
+- `node scripts/local-first-version-check.cjs` 对固定入口 `3000` 返回 PASS。
+- 如执行 `pnpm build`，构建必须通过。
+
+### 4. 推送分支
+
+按用户确认的分支策略执行其一：
+
+```powershell
+# 直接推默认分支，前提是用户允许
+git branch --show-current
+git push -u origin main
+```
+
+或：
+
+```powershell
+# 推工作分支，后续走 PR
+git branch --show-current
+git push -u origin <branch-name>
+```
+
+推送后总控记录：remote URL、branch、commit SHA、命令输出摘要和 GitHub 页面链接。
+
+### 5. Tag / Release 策略
+
+只有用户明确要求创建 tag 时才执行。建议分两类：
+
+```powershell
+# RC tag：只代表第一版本地验收包，不代表生产上线
+git tag -a v2026.07.06-rc1 -m "First-version acceptance candidate"
+git push origin v2026.07.06-rc1
+```
+
+生产 tag 必须等真实钉钉、服务器部署、HTTPS、回滚和上线签核全部通过后再创建：
+
+```powershell
+git tag -a v2026.07.06 -m "Onboarding learning system production release"
+git push origin v2026.07.06
+```
+
+### 6. 失败回滚
+
+如果 remote 配置错但尚未 push：
+
+```powershell
+git remote set-url origin <CORRECT_GITHUB_REPO_URL>
+git remote -v
+```
+
+如果分支 push 到错误仓库或错误分支：停止继续操作，保留命令输出，通知总控和用户确认是否需要在 GitHub 页面删除分支或调整权限；不要强推、不要删除远程分支，除非用户明确批准。
+
+如果 tag 创建错但尚未 push：
+
+```powershell
+git tag -d <tag-name>
+```
+
+如果 tag 已 push：停止操作，必须由用户确认是否删除远程 tag；不得自行执行破坏性远程删除。
+
+## 不能推送条件
+
+出现任一情况，禁止 `git push`：
+
+- `git status --short` 有输出，说明 worktree dirty。
+- `git remote -v` 不是用户确认的 GitHub 仓库，或 remote 仍未提供。
+- `git log --oneline -1` 不是总控准备推送且已经验收的提交。
+- `.env*`、AppSecret、DB URL、token、cookie、本地 SQLite、备份文件、`data/dingtalk-docs/`、`.next/` 等进入 staging 或准备提交。
+- `node --test`、`node scripts/acceptance-audit.cjs`、`node scripts/local-first-version-check.cjs` 任一出现阻断失败。
+- 固定入口 `http://127.0.0.1:3000/learn` 或 `http://127.0.0.1:3000/admin` 无法通过本地检查。
+- 文档或报告把真实钉钉工作台、免登、HTTPS、服务器部署、生产 release 写成已通过，但缺少对应真实证据。
+- 用户尚未确认默认分支策略，或尚未确认是否创建 release tag。
+- 准备创建生产 tag，但 P0 hard gates 尚未全部完成并签核。
 ## P0 Hard Gates
 
 | 门禁 | 通过标准 | 当前状态 | Owner | 必须证据 |
@@ -45,7 +194,7 @@
 | 钉钉真实入口 | 手机钉钉工作台打开 H5 并完成免登，拿到真实用户身份 | 未通过 | 钉钉线程 + 后端线程 | 手机截图/录屏、后端身份日志、用户 upsert 记录 |
 | HTTPS / 域名 / 权限 | H5 首页、JSAPI 安全域名、可信域名、通讯录/知识库权限可用 | 未通过 | 钉钉线程 | 钉钉后台配置截图、HTTPS 访问结果、权限探测输出 |
 | 部署回滚 | 公司服务器可复现部署，能回滚上一镜像/上一 tag | 未通过 | 后端线程 | `Dockerfile`、`docker-compose.yml`、Nginx/HTTPS 配置、回滚演练记录 |
-| GitHub remote | 本地 Git 已初始化；GitHub remote 指向正确仓库后才允许 push/release | 有条件：本地 Git 已完成，remote 未提供 | 总控 + 用户 | `git log --oneline -1`、`git remote -v`、仓库地址、默认分支策略 |
+| GitHub remote | 本地里程碑 `6875770` 可追踪；GitHub remote 指向正确仓库后才允许 push/release | 有条件：本地提交已完成，remote 未提供，未 push | 总控 + 用户 | `git log --oneline -1`、`git remote -v`、仓库地址、默认分支策略 |
 | 密钥泄露扫描 | 不提交 `.env*`、AppSecret、DB 密码、token、本地数据文件 | 未通过 | 总控 | `git status --short`、敏感词扫描、`.gitignore` 检查 |
 
 ## 仓库路径
