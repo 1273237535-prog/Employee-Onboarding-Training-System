@@ -1,0 +1,592 @@
+{
+  "generatedAt": "2026-07-01T05:50:07.409Z",
+  "version": "2026-07-01.learning-pass-manual.v1",
+  "sourceScope": {
+    "directory": "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+    "allowedSourceTypes": [
+      "pass_manual",
+      "enterprise_culture"
+    ],
+    "excludedByDefault": [
+      "未被学习通关手册引用的普通周报",
+      "外部行业资料",
+      "未经业务签核的扩展材料"
+    ],
+    "signoffPolicy": "所有题目默认 draft_pending_business_signoff，业务签核后才可进入正式考试。"
+  },
+  "passRules": {
+    "passingScore": 80,
+    "retryAllowed": true,
+    "unlockPolicy": "未通过当前关卡不得解锁下一关。",
+    "followUpPolicy": "连续失败进入 needs_follow_up 状态。",
+    "subjectivePolicy": "主观题只在重要章节设置，单关最多3道，进入人工评阅或跟进状态。"
+  },
+  "roleRules": {
+    "role_customer_service": "客服岗必须完成客服岗必备通关。",
+    "role_operations": "运营岗必须完成客服岗必备通关和运营岗必备通关。",
+    "nonRoleEmployees": "非对应岗位可见岗位关，但不强制。"
+  },
+  "stages": [
+    {
+      "stageId": "stage-intro",
+      "stageTitle": "使用说明",
+      "description": "展示《学习通关手册》使用规则，不设置正式考试。",
+      "order": 0,
+      "checkpoints": [
+        {
+          "checkpointId": "intro-pass-manual-rules",
+          "checkpointTitle": "《学习通关手册》使用说明",
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/25 251213老杨的周报-学习成长手册改版.md"
+          ],
+          "examRequired": false,
+          "submissionRequired": false,
+          "unlockRule": {
+            "type": "always_unlocked"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        }
+      ]
+    },
+    {
+      "stageId": "stage-lianqi",
+      "stageTitle": "炼气期：成为合格的醉清风人",
+      "description": "所有试用期员工必须完成；新书发下后所有员工均需通关。",
+      "order": 1,
+      "checkpointIds": [
+        "lianqi-company-profile",
+        "lianqi-brand-overview",
+        "lianqi-development-history",
+        "lianqi-culture"
+      ],
+      "checkpoints": [
+        {
+          "checkpointId": "lianqi-company-profile",
+          "checkpointTitle": "公司简介",
+          "aliases": [],
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/21 炼气期-成为一名合格的醉清风人.md",
+            "data/dingtalk-docs/dws-culture/documents/02 醉清风公司及品牌标准简介251218.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "basic",
+          "questionBankTarget": 15,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_previous_stage_complete"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "lianqi-brand-overview",
+          "checkpointTitle": "品牌概况",
+          "aliases": [],
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/21 炼气期-成为一名合格的醉清风人.md",
+            "data/dingtalk-docs/dws-culture/documents/02 醉清风公司及品牌标准简介251218.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "basic",
+          "questionBankTarget": 15,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "lianqi-company-profile"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "lianqi-development-history",
+          "checkpointTitle": "发展历程",
+          "aliases": [],
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/21 炼气期-成为一名合格的醉清风人.md",
+            "data/dingtalk-docs/dws-culture/documents/01 醉清风企业文化手册全文251223.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "basic",
+          "questionBankTarget": 15,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "lianqi-brand-overview"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "lianqi-culture",
+          "checkpointTitle": "企业文化",
+          "aliases": [],
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/21 炼气期-成为一名合格的醉清风人.md",
+            "data/dingtalk-docs/dws-culture/documents/03 醉清风企业文化标准解析2511.md",
+            "data/dingtalk-docs/dws-culture/documents/01 醉清风企业文化手册全文251223.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "important",
+          "questionBankTarget": 24,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "lianqi-development-history"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        }
+      ]
+    },
+    {
+      "stageId": "stage-zhuji",
+      "stageTitle": "筑基期：成为盈利的醉清风人",
+      "description": "所有员工试用期结束前通关；客服岗和运营岗按岗位条件启用。",
+      "order": 2,
+      "checkpointIds": [
+        "zhuji-proactive",
+        "zhuji-passion",
+        "zhuji-structured-thinking",
+        "zhuji-personal-efficiency",
+        "zhuji-customer-service",
+        "zhuji-operations"
+      ],
+      "checkpoints": [
+        {
+          "checkpointId": "zhuji-proactive",
+          "checkpointTitle": "醉清风第一课：积极主动",
+          "aliases": [],
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/22 筑基期-成为一名盈利的醉清风人.md",
+            "data/dingtalk-docs/dws-culture/documents/25 251213老杨的周报-学习成长手册改版.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "standard",
+          "questionBankTarget": 20,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_previous_stage_complete"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "zhuji-passion",
+          "checkpointTitle": "醉清风第二课：热情",
+          "aliases": [],
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/22 筑基期-成为一名盈利的醉清风人.md",
+            "data/dingtalk-docs/dws-culture/documents/25 251213老杨的周报-学习成长手册改版.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "standard",
+          "questionBankTarget": 20,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "zhuji-proactive"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "zhuji-structured-thinking",
+          "checkpointTitle": "结构化思维",
+          "aliases": [],
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/22 筑基期-成为一名盈利的醉清风人.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "basic",
+          "questionBankTarget": 15,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "zhuji-passion"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "zhuji-personal-efficiency",
+          "checkpointTitle": "个人效率提升",
+          "aliases": [],
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/22 筑基期-成为一名盈利的醉清风人.md",
+            "data/dingtalk-docs/dws-culture/documents/25 251213老杨的周报-学习成长手册改版.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "standard",
+          "questionBankTarget": 20,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "zhuji-structured-thinking"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "zhuji-customer-service",
+          "checkpointTitle": "客服岗：必备通关",
+          "aliases": [],
+          "requiredFor": [
+            "role_customer_service",
+            "role_operations"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/22 筑基期-成为一名盈利的醉清风人.md",
+            "data/dingtalk-docs/dws-culture/documents/08 用户说- 醉清风的红黑榜.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "key",
+          "questionBankTarget": 32,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "zhuji-personal-efficiency"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "zhuji-operations",
+          "checkpointTitle": "运营岗：必备通关",
+          "aliases": [],
+          "requiredFor": [
+            "role_operations"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/22 筑基期-成为一名盈利的醉清风人.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "key",
+          "questionBankTarget": 32,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "zhuji-customer-service"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        }
+      ]
+    },
+    {
+      "stageId": "stage-jindan",
+      "stageTitle": "金丹期：成为醉清风的骨干",
+      "description": "公司骨干、小组长、M岗、二级部门长及以上、管培生必须通关；其他想成为骨干的同事可选修通关。",
+      "order": 3,
+      "checkpointIds": [
+        "jindan-business-system",
+        "jindan-culture-subtle",
+        "jindan-org-development",
+        "jindan-product-business",
+        "jindan-management",
+        "jindan-user-first"
+      ],
+      "checkpoints": [
+        {
+          "checkpointId": "jindan-business-system",
+          "checkpointTitle": "经营全盘论",
+          "aliases": [],
+          "requiredFor": [
+            "backbone",
+            "m_role",
+            "management_trainee",
+            "optional_growth"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/23 金丹期-成为醉清风的骨干.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "key",
+          "questionBankTarget": 32,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_previous_stage_complete"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "jindan-culture-subtle",
+          "checkpointTitle": "企业文化润物细无声",
+          "aliases": [],
+          "requiredFor": [
+            "backbone",
+            "m_role",
+            "management_trainee",
+            "optional_growth"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/23 金丹期-成为醉清风的骨干.md",
+            "data/dingtalk-docs/dws-culture/documents/03 醉清风企业文化标准解析2511.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "key",
+          "questionBankTarget": 32,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "jindan-business-system"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "jindan-org-development",
+          "checkpointTitle": "组织发展三要素",
+          "aliases": [],
+          "requiredFor": [
+            "backbone",
+            "m_role",
+            "management_trainee",
+            "optional_growth"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/23 金丹期-成为醉清风的骨干.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "standard",
+          "questionBankTarget": 20,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "jindan-culture-subtle"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "jindan-product-business",
+          "checkpointTitle": "围绕产品做业务",
+          "aliases": [
+            "上市四类优质产品"
+          ],
+          "requiredFor": [
+            "backbone",
+            "m_role",
+            "management_trainee",
+            "optional_growth"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/23 金丹期-成为醉清风的骨干.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "key",
+          "questionBankTarget": 32,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "jindan-org-development"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "jindan-management",
+          "checkpointTitle": "提升管理水平",
+          "aliases": [],
+          "requiredFor": [
+            "backbone",
+            "m_role",
+            "management_trainee",
+            "optional_growth"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/23 金丹期-成为醉清风的骨干.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": false,
+          "depth": "important",
+          "questionBankTarget": 24,
+          "examDrawCount": 15,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "jindan-product-business"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "jindan-user-first",
+          "checkpointTitle": "永远的用户第一",
+          "aliases": [],
+          "requiredFor": [
+            "backbone",
+            "m_role",
+            "management_trainee",
+            "optional_growth"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/23 金丹期-成为醉清风的骨干.md",
+            "data/dingtalk-docs/dws-culture/documents/03 醉清风企业文化标准解析2511.md",
+            "data/dingtalk-docs/dws-culture/documents/08 用户说- 醉清风的红黑榜.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "key",
+          "questionBankTarget": 32,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "jindan-management"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        }
+      ]
+    },
+    {
+      "stageId": "stage-yuanying",
+      "stageTitle": "元婴期：成为醉清风有效的管理者",
+      "description": "M岗二级部门以上同事必须通关；立志做到二级部门以上的员工可挑战。",
+      "order": 4,
+      "checkpointIds": [
+        "yuanying-effective-manager",
+        "yuanying-good-to-great",
+        "yuanying-built-to-last"
+      ],
+      "checkpoints": [
+        {
+          "checkpointId": "yuanying-effective-manager",
+          "checkpointTitle": "《卓有成效的管理者》读书摘录",
+          "aliases": [],
+          "requiredFor": [
+            "m_role_level2_plus",
+            "aspiring_manager"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/24 元婴期-成为有效的醉清风管理者.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "deep",
+          "questionBankTarget": 25,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_previous_stage_complete"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "yuanying-good-to-great",
+          "checkpointTitle": "《从优秀到卓越》读书摘录",
+          "aliases": [],
+          "requiredFor": [
+            "m_role_level2_plus",
+            "aspiring_manager"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/24 元婴期-成为有效的醉清风管理者.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "deep",
+          "questionBankTarget": 25,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "yuanying-effective-manager"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        },
+        {
+          "checkpointId": "yuanying-built-to-last",
+          "checkpointTitle": "《基业长青》参考阅读",
+          "aliases": [],
+          "requiredFor": [
+            "m_role_level2_plus",
+            "aspiring_manager"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/24 元婴期-成为有效的醉清风管理者.md"
+          ],
+          "examRequired": true,
+          "submissionRequired": true,
+          "depth": "deep",
+          "questionBankTarget": 25,
+          "examDrawCount": 20,
+          "unlockRule": {
+            "type": "after_checkpoint_passed",
+            "checkpointId": "yuanying-good-to-great"
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        }
+      ]
+    },
+    {
+      "stageId": "stage-continuous-learning",
+      "stageTitle": "持续学习：学习记录、反思、改进",
+      "description": "记录学到什么、反思什么、改进什么；默认做提交记录，不做标准客观题。",
+      "order": 5,
+      "checkpoints": [
+        {
+          "checkpointId": "continuous-learning-record",
+          "checkpointTitle": "学习记录、反思、改进",
+          "requiredFor": [
+            "all"
+          ],
+          "sourceDocs": [
+            "C:/Users/zqf/Downloads/醉清风学习通关手册目录.docx",
+            "data/dingtalk-docs/dws-culture/documents/25 251213老杨的周报-学习成长手册改版.md"
+          ],
+          "examRequired": false,
+          "submissionRequired": true,
+          "unlockRule": {
+            "type": "after_stage_complete",
+            "stageId": "stage-yuanying",
+            "optionalForNonManagers": true
+          },
+          "signoffStatus": "draft_pending_business_signoff"
+        }
+      ]
+    }
+  ]
+}
