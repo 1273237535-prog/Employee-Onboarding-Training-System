@@ -1,0 +1,19 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/auth/me"
+  },
+  "response": {
+    "currentUser": {
+      "id": "learner-001",
+      "name": "林一然",
+      "department": "产品部",
+      "dingtalkUserId": "mock-learner",
+      "role": "learner",
+      "trainingRole": "all",
+      "isAdmin": false
+    },
+    "isAuthenticated": true,
+    "isAdmin": false
+  }
+}

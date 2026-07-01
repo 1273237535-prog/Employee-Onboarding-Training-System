@@ -1,0 +1,30 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/admin/homework?status=pending_manual_review"
+  },
+  "response": {
+    "submissions": [
+      {
+        "submissionId": "submission-lianqi-culture-001",
+        "learner": {
+          "id": "learner-002",
+          "name": "周明川",
+          "department": "销售部"
+        },
+        "checkpointId": "lianqi-culture",
+        "checkpointTitle": "企业文化",
+        "questionId": "lianqi-culture-q024",
+        "questionType": "subjective",
+        "status": "pending_manual_review",
+        "submittedAt": "2026-07-01T13:40:00.000+08:00",
+        "rubric": [
+          "能联系使命愿景价值观",
+          "能说明具体工作行为",
+          "表达完整"
+        ]
+      }
+    ],
+    "total": 1
+  }
+}

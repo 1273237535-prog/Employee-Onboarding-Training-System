@@ -1,0 +1,46 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/attempts/attempt-lianqi-company-profile-001"
+  },
+  "response": {
+    "attempt": {
+      "id": "attempt-lianqi-company-profile-001",
+      "userId": "learner-001",
+      "checkpointId": "lianqi-company-profile",
+      "score": 92,
+      "passed": true,
+      "status": "passed",
+      "submittedAt": "2026-07-01T14:20:00.000+08:00",
+      "manualReviewStatus": "not_required"
+    },
+    "answers": [
+      {
+        "questionId": "lianqi-company-profile-q001",
+        "type": "fill_blank",
+        "correct": true,
+        "score": 4,
+        "explanation": "醉清风的公司全称的标准答案为“上海醉清风健康科技股份有限公司”。"
+      },
+      {
+        "questionId": "lianqi-company-profile-q007",
+        "type": "single_choice",
+        "correct": true,
+        "score": 4,
+        "explanation": "公司全称来自本关学习材料的标准表述。"
+      },
+      {
+        "questionId": "lianqi-company-profile-q013",
+        "type": "multiple_choice",
+        "correct": true,
+        "score": 6,
+        "explanation": "醉清风、谜姬、安可尼、霏慕属于自有品牌。"
+      }
+    ],
+    "nextCheckpoint": {
+      "checkpointId": "lianqi-brand-overview",
+      "checkpointTitle": "品牌概况",
+      "status": "available"
+    }
+  }
+}

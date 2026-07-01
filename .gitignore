@@ -1,0 +1,7 @@
+.agent_cache/
+.agents/
+*.log
+node_modules/
+.env
+outputs/*smoke*
+outputs/*rollback*

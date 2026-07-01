@@ -1,0 +1,135 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/learn/home"
+  },
+  "response": {
+    "learner": {
+      "id": "learner-001",
+      "name": "林一然",
+      "department": "产品部",
+      "trainingRole": "all"
+    },
+    "map": {
+      "version": "2026-07-01.learning-pass-manual.formal.v1",
+      "title": "醉清风学习通关手册",
+      "signoffStatus": "business_approved",
+      "publishStatus": "formal_exam_ready",
+      "summary": {
+        "stageCount": 6,
+        "checkpointCount": 21,
+        "examCheckpointCount": 19,
+        "questionCount": 455
+      },
+      "stages": [
+        {
+          "stageId": "stage-intro",
+          "stageTitle": "使用说明",
+          "order": 0,
+          "status": "passed",
+          "checkpoints": [
+            {
+              "checkpointId": "intro-pass-manual-rules",
+              "checkpointTitle": "《学习通关手册》使用说明",
+              "requiredFor": ["all"],
+              "examRequired": false,
+              "submissionRequired": false,
+              "status": "passed",
+              "signoffStatus": "business_approved",
+              "publishStatus": "formal_content_ready"
+            }
+          ]
+        },
+        {
+          "stageId": "stage-lianqi",
+          "stageTitle": "炼气期：成为合格的醉清风人",
+          "order": 1,
+          "status": "in_progress",
+          "checkpoints": [
+            {
+              "checkpointId": "lianqi-company-profile",
+              "checkpointTitle": "公司简介",
+              "requiredFor": ["all"],
+              "examRequired": true,
+              "examDrawCount": 15,
+              "status": "quiz_ready",
+              "signoffStatus": "business_approved",
+              "publishStatus": "formal_exam_ready"
+            },
+            {
+              "checkpointId": "lianqi-brand-overview",
+              "checkpointTitle": "品牌概况",
+              "requiredFor": ["all"],
+              "examRequired": true,
+              "examDrawCount": 15,
+              "status": "locked",
+              "signoffStatus": "business_approved",
+              "publishStatus": "formal_exam_ready"
+            },
+            {
+              "checkpointId": "lianqi-development-history",
+              "checkpointTitle": "发展历程",
+              "requiredFor": ["all"],
+              "examRequired": true,
+              "examDrawCount": 15,
+              "status": "locked",
+              "signoffStatus": "business_approved",
+              "publishStatus": "formal_exam_ready"
+            },
+            {
+              "checkpointId": "lianqi-culture",
+              "checkpointTitle": "企业文化",
+              "requiredFor": ["all"],
+              "examRequired": true,
+              "submissionRequired": true,
+              "examDrawCount": 15,
+              "status": "locked",
+              "signoffStatus": "business_approved",
+              "publishStatus": "formal_exam_ready"
+            }
+          ]
+        },
+        {
+          "stageId": "stage-zhuji",
+          "stageTitle": "筑基期：成为盈利的醉清风人",
+          "order": 2,
+          "status": "locked",
+          "checkpointCount": 6
+        },
+        {
+          "stageId": "stage-jindan",
+          "stageTitle": "金丹期：成为醉清风的骨干",
+          "order": 3,
+          "status": "locked",
+          "checkpointCount": 6
+        },
+        {
+          "stageId": "stage-yuanying",
+          "stageTitle": "元婴期：成为醉清风有效的管理者",
+          "order": 4,
+          "status": "locked",
+          "checkpointCount": 3
+        },
+        {
+          "stageId": "stage-continuous-learning",
+          "stageTitle": "持续学习：学习记录、反思、改进",
+          "order": 5,
+          "status": "locked",
+          "checkpointCount": 1
+        }
+      ]
+    },
+    "progress": {
+      "completedCheckpoints": 1,
+      "totalRequiredCheckpoints": 19,
+      "overallProgress": 5,
+      "currentStatus": "in_progress",
+      "needsFollowUp": false
+    },
+    "nextCheckpoint": {
+      "checkpointId": "lianqi-company-profile",
+      "checkpointTitle": "公司简介",
+      "status": "quiz_ready"
+    }
+  }
+}

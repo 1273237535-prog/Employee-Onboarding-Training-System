@@ -1,0 +1,53 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/checkpoints/lianqi-company-profile"
+  },
+  "response": {
+    "checkpoint": {
+      "stageId": "stage-lianqi",
+      "stageTitle": "炼气期：成为合格的醉清风人",
+      "checkpointId": "lianqi-company-profile",
+      "checkpointTitle": "公司简介",
+      "requiredFor": ["all"],
+      "examRequired": true,
+      "submissionRequired": false,
+      "depth": "basic",
+      "questionBankTarget": 15,
+      "examDrawCount": 15,
+      "passScore": 80,
+      "status": "quiz_ready",
+      "unlockRule": {
+        "type": "after_previous_stage_complete"
+      },
+      "signoffStatus": "business_approved",
+      "publishStatus": "formal_exam_ready"
+    },
+    "materials": [
+      {
+        "id": "mat-lianqi-company-profile-001",
+        "checkpointId": "lianqi-company-profile",
+        "title": "炼气期：成为一名合格的醉清风人",
+        "materialType": "dingtalk_doc",
+        "sourceDoc": "data/dingtalk-docs/dws-culture/documents/21 炼气期-成为一名合格的醉清风人.md",
+        "sourceStatus": "dingtalk_fetched",
+        "approvalStatus": "business_approved"
+      },
+      {
+        "id": "mat-lianqi-company-profile-002",
+        "checkpointId": "lianqi-company-profile",
+        "title": "醉清风公司及品牌标准简介",
+        "materialType": "dingtalk_doc",
+        "sourceDoc": "data/dingtalk-docs/dws-culture/documents/02 醉清风公司及品牌标准简介251218.md",
+        "sourceStatus": "dingtalk_fetched",
+        "approvalStatus": "business_approved"
+      }
+    ],
+    "progress": {
+      "materialStatus": "completed",
+      "attemptCount": 0,
+      "bestScore": null,
+      "passedAt": null
+    }
+  }
+}

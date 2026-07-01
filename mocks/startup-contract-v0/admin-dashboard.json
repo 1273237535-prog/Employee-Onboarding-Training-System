@@ -1,0 +1,90 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/admin/dashboard"
+  },
+  "response": {
+    "summary": {
+      "learnerCount": 4,
+      "startedLearners": 4,
+      "completedLearners": 1,
+      "needsFollowUpCount": 2,
+      "completionRate": 25,
+      "averageScore": 82,
+      "formalContentVersion": "2026-07-01.learning-pass-manual.formal.v1",
+      "formalQuestionBankVersion": "2026-07-01.learning-pass-question-bank.formal.v1"
+    },
+    "learners": [
+      {
+        "id": "learner-001",
+        "name": "林一然",
+        "department": "产品部",
+        "currentCheckpointId": "lianqi-company-profile",
+        "currentCheckpointTitle": "公司简介",
+        "progress": 5,
+        "bestScore": null,
+        "attemptCount": 0,
+        "status": "quiz_ready",
+        "followUpStatus": "none"
+      },
+      {
+        "id": "learner-002",
+        "name": "周明川",
+        "department": "销售部",
+        "currentCheckpointId": "lianqi-culture",
+        "currentCheckpointTitle": "企业文化",
+        "progress": 16,
+        "bestScore": 64,
+        "attemptCount": 2,
+        "status": "failed",
+        "followUpStatus": "needs_follow_up"
+      }
+    ],
+    "checkpointStats": [
+      {
+        "stageId": "stage-lianqi",
+        "checkpointId": "lianqi-company-profile",
+        "checkpointTitle": "公司简介",
+        "passed": 1,
+        "failed": 0,
+        "quizReady": 1,
+        "locked": 2
+      },
+      {
+        "stageId": "stage-lianqi",
+        "checkpointId": "lianqi-culture",
+        "checkpointTitle": "企业文化",
+        "passed": 0,
+        "failed": 1,
+        "quizReady": 0,
+        "locked": 3
+      }
+    ],
+    "assessment": {
+      "examCheckpointCount": 19,
+      "totalQuestionCount": 455,
+      "questionTypes": ["fill_blank", "single_choice", "multiple_choice", "subjective"],
+      "defaultPassingScore": 80,
+      "manualReviewRequired": true
+    },
+    "contentAudit": {
+      "signoffStatus": "business_approved",
+      "publishStatus": "formal_exam_ready",
+      "unapprovedContentCount": 0,
+      "sourceScope": ["pass_manual", "enterprise_culture"]
+    },
+    "homeworkReviewQueue": {
+      "pending": 1,
+      "approved": 0,
+      "returned": 0
+    },
+    "followUps": [
+      {
+        "learnerId": "learner-002",
+        "reason": "连续失败",
+        "checkpointId": "lianqi-culture",
+        "status": "needs_follow_up"
+      }
+    ]
+  }
+}

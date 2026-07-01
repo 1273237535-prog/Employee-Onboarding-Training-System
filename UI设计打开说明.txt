@@ -1,0 +1,20 @@
+醉清风新人入职培训 UI 设计包
+
+打开方式：
+1. 双击 index.html，可以直接查看前端 UI 原型。
+2. 当前学员端 H5 支持本地静态演示，不依赖后端也可以走通入口、地图、资料、考试、结果和进度主流程。
+3. 如果要连接真实后端，请先启动后端服务，再访问对应本地或线上地址。
+
+主要文件：
+- index.html：页面结构
+- styles.css：视觉样式
+- script.js：交互逻辑、状态流转和本地 mock
+- assets：品牌图片素材
+- docs/h5-learner-self-test.md：学员端 H5 自测报告
+- scripts/h5-flow-smoke.cjs：学员端 H5 自动化烟测脚本
+
+自测命令：
+node scripts\h5-flow-smoke.cjs
+
+当前项目位置：
+C:\Users\zqf\Documents\钉钉制作新人入职培训

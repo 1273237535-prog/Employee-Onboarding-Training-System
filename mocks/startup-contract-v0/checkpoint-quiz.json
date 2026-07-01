@@ -1,0 +1,71 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/api/checkpoints/lianqi-company-profile/quiz"
+  },
+  "response": {
+    "checkpoint": {
+      "checkpointId": "lianqi-company-profile",
+      "checkpointTitle": "公司简介",
+      "passScore": 80
+    },
+    "attemptPolicy": {
+      "drawCount": 15,
+      "retryAllowed": true,
+      "manualReviewRequired": false
+    },
+    "questions": [
+      {
+        "questionId": "lianqi-company-profile-q001",
+        "checkpointId": "lianqi-company-profile",
+        "type": "fill_blank",
+        "typeLabel": "填空题",
+        "stem": "请填空：醉清风的公司全称：____。",
+        "options": [],
+        "score": 4,
+        "sourceDoc": "data/dingtalk-docs/dws-culture/documents/21 炼气期-成为一名合格的醉清风人.md",
+        "sourceSection": "醉清风公司标准简介",
+        "sourceStatus": "dingtalk_fetched",
+        "signoffStatus": "business_approved"
+      },
+      {
+        "questionId": "lianqi-company-profile-q007",
+        "checkpointId": "lianqi-company-profile",
+        "type": "single_choice",
+        "typeLabel": "单选题",
+        "stem": "关于“公司简介”，以下哪项表述正确？",
+        "options": [
+          { "key": "A", "text": "醉清风的公司全称：上海醉清风健康科技股份有限公司" },
+          { "key": "B", "text": "醉清风的公司全称：上海醉清风文化传播有限公司" },
+          { "key": "C", "text": "醉清风的公司全称：醉清风电子商务有限公司" },
+          { "key": "D", "text": "醉清风的公司全称：上海两性健康服务有限公司" }
+        ],
+        "score": 4,
+        "sourceDoc": "data/dingtalk-docs/dws-culture/documents/21 炼气期-成为一名合格的醉清风人.md",
+        "sourceSection": "醉清风公司标准简介",
+        "sourceStatus": "dingtalk_fetched",
+        "signoffStatus": "business_approved"
+      },
+      {
+        "questionId": "lianqi-company-profile-q013",
+        "checkpointId": "lianqi-company-profile",
+        "type": "multiple_choice",
+        "typeLabel": "多选题",
+        "stem": "以下哪些属于醉清风自有品牌？",
+        "options": [
+          { "key": "A", "text": "醉清风" },
+          { "key": "B", "text": "谜姬" },
+          { "key": "C", "text": "安可尼" },
+          { "key": "D", "text": "霏慕" },
+          { "key": "E", "text": "杜蕾斯" },
+          { "key": "F", "text": "对子哈特" }
+        ],
+        "score": 6,
+        "sourceDoc": "data/dingtalk-docs/dws-culture/documents/21 炼气期-成为一名合格的醉清风人.md",
+        "sourceSection": "醉清风公司标准简介",
+        "sourceStatus": "dingtalk_fetched",
+        "signoffStatus": "business_approved"
+      }
+    ]
+  }
+}

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1380 1780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      text { font-family: 'JetBrains Mono', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      .title { fill:#f8fafc; font-size:22px; font-weight:700; }
+      .subtitle { fill:#94a3b8; font-size:11px; }
+      .lane-title { font-size:10px; font-weight:700; letter-spacing:.08em; }
+      .node-title { fill:#ffffff; font-size:13px; font-weight:700; text-anchor:middle; }
+      .node-sub { fill:#cbd5e1; font-size:9px; text-anchor:middle; }
+      .tiny { fill:#94a3b8; font-size:8px; text-anchor:middle; }
+      .label-ok { fill:#34d399; font-size:9px; font-weight:700; }
+      .label-no { fill:#fb7185; font-size:9px; font-weight:700; }
+      .label-warn { fill:#fbbf24; font-size:9px; font-weight:700; }
+      .arrow { stroke:#94a3b8; stroke-width:1.8; fill:none; marker-end:url(#arrow); }
+      .arrow-main { stroke:#22d3ee; stroke-width:2.2; fill:none; marker-end:url(#arrow-cyan); }
+      .arrow-ok { stroke:#34d399; stroke-width:2; fill:none; marker-end:url(#arrow-green); }
+      .arrow-warn { stroke:#fbbf24; stroke-width:2; fill:none; marker-end:url(#arrow-amber); }
+      .arrow-error { stroke:#fb7185; stroke-width:2; fill:none; marker-end:url(#arrow-rose); stroke-dasharray:6 5; }
+      .arrow-dash { stroke:#64748b; stroke-width:1.5; fill:none; marker-end:url(#arrow); stroke-dasharray:5 5; }
+    </style>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+    </pattern>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#22d3ee" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-cyan" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34d399"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrow-rose" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#fb7185"/>
+    </marker>
+  </defs>
+
+  <rect width="100%" height="100%" fill="#0f172a"/>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+
+  <text x="40" y="46" class="title">学员端 H5 页面跳转逻辑关系图</text>
+  <text x="40" y="68" class="subtitle">入口 → 身份识别 → 学习地图 → 关卡详情 → 学习资料 → 测验 → 结果；状态分支控制是否允许进入下一步。</text>
+
+  <!-- Swim lanes -->
+  <rect x="60" y="92" width="330" height="1568" rx="14" fill="none" stroke="#64748b" stroke-width="1" stroke-dasharray="8 5"/>
+  <text x="82" y="116" class="lane-title" fill="#94a3b8">辅助入口 / 补学循环</text>
+  <rect x="435" y="92" width="330" height="1568" rx="14" fill="none" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8 5"/>
+  <text x="457" y="116" class="lane-title" fill="#22d3ee">主流程页面</text>
+  <rect x="810" y="92" width="360" height="1568" rx="14" fill="none" stroke="#fb7185" stroke-width="1" stroke-dasharray="8 5"/>
+  <text x="832" y="116" class="lane-title" fill="#fb7185">拦截 / 失败 / 反馈</text>
+
+  <!-- Connections behind nodes -->
+  <path class="arrow-main" d="M600 166 L600 206"/>
+  <path class="arrow-main" d="M600 272 L600 312"/>
+  <path class="arrow-main" d="M600 378 L600 430"/>
+  <path class="arrow-ok" d="M600 498 L600 540"/>
+  <path class="arrow-main" d="M600 606 L600 642"/>
+  <path class="arrow-ok" d="M600 718 L600 760"/>
+  <path class="arrow-main" d="M600 826 L600 866"/>
+  <path class="arrow-main" d="M600 932 L600 980"/>
+  <path class="arrow-ok" d="M600 1048 L600 1090"/>
+  <path class="arrow-main" d="M600 1156 L600 1204"/>
+  <path class="arrow-ok" d="M600 1272 L600 1314"/>
+  <path class="arrow-ok" d="M600 1380 L600 1422"/>
+  <path class="arrow-ok" d="M600 1488 L600 1530"/>
+  <path class="arrow-ok" d="M600 1598 L600 1640"/>
+
+  <!-- Branches -->
+  <path class="arrow-error" d="M660 464 L870 464"/>
+  <path class="arrow-dash" d="M1010 430 C1110 350 1050 290 745 290"/>
+  <path class="arrow-warn" d="M540 676 L360 676"/>
+  <path class="arrow-main" d="M225 716 L225 758"/>
+  <path class="arrow-main" d="M225 824 L225 866"/>
+  <path class="arrow-warn" d="M285 900 C390 900 420 780 600 792"/>
+  <path class="arrow-error" d="M660 1014 L870 1014"/>
+  <path class="arrow-dash" d="M1010 980 C1108 915 960 880 745 900"/>
+  <path class="arrow-error" d="M660 1238 L870 1238"/>
+  <path class="arrow-dash" d="M1010 1310 C1160 1180 995 900 745 900"/>
+  <path class="arrow-dash" d="M870 1358 C650 1348 390 735 360 790"/>
+  <path class="arrow-warn" d="M540 1564 C420 1564 380 560 540 560"/>
+
+  <!-- Secondary navigation -->
+  <path class="arrow-dash" d="M225 1188 C330 1130 410 1010 540 904"/>
+  <path class="arrow-dash" d="M225 1228 C340 1215 420 320 540 346"/>
+  <path class="arrow-dash" d="M225 1268 C340 1320 430 1700 540 1674"/>
+
+  <!-- Main path node masks + boxes -->
+  <g filter="url(#glow)">
+    <rect x="470" y="120" width="260" height="66" rx="28" fill="#0f172a"/>
+    <rect x="470" y="120" width="260" height="66" rx="28" fill="rgba(59,130,246,0.3)" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="600" y="146" class="node-title">钉钉工作台入口</text>
+    <text x="600" y="164" class="node-sub">data-screen="entry" / 进入学习</text>
+
+    <rect x="470" y="220" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="470" y="220" width="260" height="66" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="600" y="246" class="node-title">身份识别</text>
+    <text x="600" y="264" class="node-sub">confirm-auth → 学习地图</text>
+
+    <rect x="470" y="326" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="470" y="326" width="260" height="66" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="600" y="352" class="node-title">学习地图</text>
+    <text x="600" y="370" class="node-sub">7 关列表 / 点击关卡</text>
+  </g>
+
+  <!-- Decision locked -->
+  <g transform="translate(600,464)">
+    <polygon points="0,-44 64,0 0,44 -64,0" fill="#0f172a"/>
+    <polygon points="0,-44 64,0 0,44 -64,0" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text y="-3" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">关卡已解锁?</text>
+    <text y="14" fill="#cbd5e1" font-size="8" text-anchor="middle">previous passed</text>
+  </g>
+  <text x="614" y="524" class="label-ok">是</text>
+  <text x="742" y="454" class="label-no">否</text>
+
+  <g>
+    <rect x="470" y="552" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="470" y="552" width="260" height="66" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="600" y="578" class="node-title">关卡详情页</text>
+    <text x="600" y="596" class="node-sub">目标 / 规则 / 本关任务</text>
+  </g>
+
+  <!-- Decision resources done -->
+  <g transform="translate(600,676)">
+    <polygon points="0,-44 70,0 0,44 -70,0" fill="#0f172a"/>
+    <polygon points="0,-44 70,0 0,44 -70,0" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text y="-4" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">必学资料完成?</text>
+    <text y="14" fill="#cbd5e1" font-size="8" text-anchor="middle">required 3/3</text>
+  </g>
+  <text x="616" y="740" class="label-ok">是</text>
+  <text x="414" y="666" class="label-warn">否：去学习</text>
+
+  <g>
+    <rect x="470" y="772" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="470" y="772" width="260" height="66" rx="8" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="600" y="798" class="node-title">开始测验</text>
+    <text x="600" y="816" class="node-sub">beginExamFlow / 创建 attempt</text>
+
+    <rect x="470" y="878" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="470" y="878" width="260" height="66" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="600" y="904" class="node-title">测验页</text>
+    <text x="600" y="922" class="node-sub">答题 / 上一题 / 下一题</text>
+  </g>
+
+  <!-- Decision answered -->
+  <g transform="translate(600,1014)">
+    <polygon points="0,-44 66,0 0,44 -66,0" fill="#0f172a"/>
+    <polygon points="0,-44 66,0 0,44 -66,0" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text y="-3" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">全部作答?</text>
+    <text y="14" fill="#cbd5e1" font-size="8" text-anchor="middle">missing check</text>
+  </g>
+  <text x="616" y="1078" class="label-ok">是</text>
+  <text x="742" y="1004" class="label-no">否</text>
+
+  <g>
+    <rect x="470" y="1102" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="470" y="1102" width="260" height="66" rx="8" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="600" y="1128" class="node-title">提交试卷</text>
+    <text x="600" y="1146" class="node-sub">submitExamFlow / 本地评分</text>
+  </g>
+
+  <!-- Decision passed -->
+  <g transform="translate(600,1238)">
+    <polygon points="0,-44 64,0 0,44 -64,0" fill="#0f172a"/>
+    <polygon points="0,-44 64,0 0,44 -64,0" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text y="-3" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">达到及格线?</text>
+    <text y="14" fill="#cbd5e1" font-size="8" text-anchor="middle">score ≥ passScore</text>
+  </g>
+  <text x="616" y="1302" class="label-ok">通过</text>
+  <text x="742" y="1228" class="label-no">未通过</text>
+
+  <g>
+    <rect x="470" y="1326" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="470" y="1326" width="260" height="66" rx="8" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="600" y="1352" class="node-title">通关结果页</text>
+    <text x="600" y="1370" class="node-sub">PASS / 下一步</text>
+
+    <rect x="470" y="1434" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="470" y="1434" width="260" height="66" rx="8" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="600" y="1460" class="node-title">解锁下一关</text>
+    <text x="600" y="1478" class="node-sub">unlockNextCheckpoint()</text>
+  </g>
+
+  <!-- Decision finished all -->
+  <g transform="translate(600,1564)">
+    <polygon points="0,-44 70,0 0,44 -70,0" fill="#0f172a"/>
+    <polygon points="0,-44 70,0 0,44 -70,0" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text y="-3" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">7 关完成?</text>
+    <text y="14" fill="#cbd5e1" font-size="8" text-anchor="middle">all passed</text>
+  </g>
+  <text x="616" y="1628" class="label-ok">是</text>
+  <text x="444" y="1553" class="label-warn">否：下一关</text>
+
+  <g>
+    <rect x="470" y="1652" width="260" height="66" rx="28" fill="#0f172a"/>
+    <rect x="470" y="1652" width="260" height="66" rx="28" fill="rgba(59,130,246,0.3)" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="600" y="1678" class="node-title">个人进度页</text>
+    <text x="600" y="1696" class="node-sub">progress / 记录与完成率</text>
+  </g>
+
+  <!-- Left branch nodes -->
+  <g>
+    <rect x="95" y="646" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="95" y="646" width="260" height="66" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="225" y="672" class="node-title">学习资料页</text>
+    <text x="225" y="690" class="node-sub">course / 当前关卡资料</text>
+
+    <rect x="95" y="770" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="95" y="770" width="260" height="66" rx="8" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="225" y="796" class="node-title">资料详情页</text>
+    <text x="225" y="814" class="node-sub">reader / 标记完成</text>
+
+    <rect x="95" y="890" width="260" height="66" rx="8" fill="#0f172a"/>
+    <rect x="95" y="890" width="260" height="66" rx="8" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="225" y="916" class="node-title">资料状态更新</text>
+    <text x="225" y="934" class="node-sub">未完成→学习中→可测验</text>
+  </g>
+
+  <!-- Right branch nodes -->
+  <g>
+    <rect x="870" y="430" width="280" height="70" rx="8" fill="#0f172a"/>
+    <rect x="870" y="430" width="280" height="70" rx="8" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="1010" y="458" class="node-title">未解锁拦截</text>
+    <text x="1010" y="476" class="node-sub">Toast：请先通过前一关</text>
+
+    <rect x="870" y="980" width="280" height="70" rx="8" fill="#0f172a"/>
+    <rect x="870" y="980" width="280" height="70" rx="8" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="1010" y="1008" class="node-title">漏答拦截</text>
+    <text x="1010" y="1026" class="node-sub">跳回第一道漏答题</text>
+
+    <rect x="870" y="1210" width="280" height="78" rx="8" fill="#0f172a"/>
+    <rect x="870" y="1210" width="280" height="78" rx="8" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5"/>
+    <text x="1010" y="1238" class="node-title">未通过结果页</text>
+    <text x="1010" y="1256" class="node-sub">RETRY / 不解锁下一关</text>
+    <text x="1010" y="1272" class="node-sub">重新测验 / 返回资料 / 地图</text>
+
+    <rect x="870" y="1326" width="280" height="66" rx="8" fill="#0f172a"/>
+    <rect x="870" y="1326" width="280" height="66" rx="8" fill="rgba(120,53,15,0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+    <text x="1010" y="1352" class="node-title">补救动作</text>
+    <text x="1010" y="1370" class="node-sub">重试测验或返回资料补学</text>
+  </g>
+
+  <!-- Secondary nav area -->
+  <g>
+    <rect x="95" y="1130" width="260" height="170" rx="12" fill="#0f172a"/>
+    <rect x="95" y="1130" width="260" height="170" rx="12" fill="rgba(30,41,59,0.5)" stroke="#94a3b8" stroke-width="1.3"/>
+    <text x="225" y="1156" class="node-title">底部 Tab / 快捷入口</text>
+    <text x="225" y="1180" class="node-sub">首页 home：当前任务/快捷动作</text>
+    <text x="225" y="1200" class="node-sub">地图 map：7 关状态总览</text>
+    <text x="225" y="1220" class="node-sub">学习 course：当前关资料</text>
+    <text x="225" y="1240" class="node-sub">进度 progress：成绩记录</text>
+    <text x="225" y="1260" class="node-sub">消息 message：提醒入口</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(815,1668)">
+    <rect x="0" y="0" width="500" height="72" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="20" y="24" fill="#f8fafc" font-size="11" font-weight="700">图例</text>
+    <rect x="20" y="38" width="18" height="14" rx="3" fill="rgba(8,51,68,0.4)" stroke="#22d3ee"/>
+    <text x="48" y="49" fill="#cbd5e1" font-size="9">页面/用户操作</text>
+    <polygon points="158,45 174,34 190,45 174,56" fill="rgba(120,53,15,0.3)" stroke="#fbbf24"/>
+    <text x="202" y="49" fill="#cbd5e1" font-size="9">状态判断</text>
+    <rect x="300" y="38" width="18" height="14" rx="3" fill="rgba(136,19,55,0.4)" stroke="#fb7185"/>
+    <text x="328" y="49" fill="#cbd5e1" font-size="9">拦截/失败反馈</text>
+  </g>
+</svg>

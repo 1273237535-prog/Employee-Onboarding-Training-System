@@ -1,0 +1,32 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/api/checkpoints/lianqi-company-profile/attempts",
+    "body": {
+      "answers": [
+        {
+          "questionId": "lianqi-company-profile-q001",
+          "value": "上海醉清风健康科技股份有限公司"
+        },
+        {
+          "questionId": "lianqi-company-profile-q007",
+          "selectedOptionKeys": ["A"]
+        },
+        {
+          "questionId": "lianqi-company-profile-q013",
+          "selectedOptionKeys": ["A", "B", "C", "D"]
+        }
+      ]
+    }
+  },
+  "response": {
+    "attemptId": "attempt-lianqi-company-profile-001",
+    "checkpointId": "lianqi-company-profile",
+    "score": 92,
+    "passed": true,
+    "status": "passed",
+    "submittedAt": "2026-07-01T14:20:00.000+08:00",
+    "unlockedCheckpointId": "lianqi-brand-overview",
+    "manualReviewRequired": false
+  }
+}

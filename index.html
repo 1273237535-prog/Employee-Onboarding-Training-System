@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>醉清风新人入职培训 UI 原型</title>
+    <title>醉清风新人入职培训</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -35,6 +35,52 @@
         </div>
       </section>
 
+      <section class="demo-brief" aria-label="演示主线和状态口径">
+        <div class="demo-flow-card">
+          <div class="card-title">
+            <h4>新人端演示主线</h4>
+            <span>P0 闭环</span>
+          </div>
+          <div class="demo-flow">
+            <span>工作台入口</span>
+            <span>身份识别</span>
+            <span>学习地图</span>
+            <span>关卡资料</span>
+            <span>考试通关</span>
+            <span>个人进度</span>
+          </div>
+        </div>
+        <div class="demo-flow-card">
+          <div class="card-title">
+            <h4>后台演示主线</h4>
+            <span>运营闭环</span>
+          </div>
+          <div class="demo-flow">
+            <span>数据看板</span>
+            <span>创建项目</span>
+            <span>配置地图</span>
+            <span>资料题库</span>
+            <span>考试规则</span>
+            <span>学员明细</span>
+          </div>
+        </div>
+        <div class="demo-flow-card status-legend-card">
+          <div class="card-title">
+            <h4>状态口径</h4>
+            <span>统一展示</span>
+          </div>
+          <div class="status-legend">
+            <span class="status-tag gray">未开始</span>
+            <span class="status-tag info">学习中</span>
+            <span class="status-tag warn">待考试</span>
+            <span class="status-tag danger">考试未通过</span>
+            <span class="status-tag success">已通关</span>
+            <span class="status-tag expired">已逾期</span>
+          </div>
+          <p>演示从“学习生态待考试”开始，提交试卷后进入通关结果与通关后进度页。</p>
+        </div>
+      </section>
+
       <section class="workspace-grid" aria-label="UI 原型工作区">
         <article class="mobile-preview" aria-label="钉钉微 H5 学员端">
           <div class="section-heading">
@@ -43,8 +89,8 @@
               <h2>醉清风新人端</h2>
             </div>
             <div class="screen-switch" role="tablist" aria-label="学员端页面切换">
-              <button class="is-active" type="button" data-mobile-screen="workbench">工作台</button>
-              <button type="button" data-mobile-screen="identity">识别</button>
+              <button class="is-active" type="button" data-mobile-screen="entry">入口</button>
+              <button type="button" data-mobile-screen="auth">身份</button>
               <button type="button" data-mobile-screen="home">首页</button>
               <button type="button" data-mobile-screen="map">地图</button>
               <button type="button" data-mobile-screen="level">关卡</button>
@@ -75,56 +121,42 @@
               </button>
             </header>
 
-            <section class="phone-screen is-active" data-screen="workbench" aria-label="钉钉工作台入口">
-              <div class="workbench-head">
-                <div>
-                  <span class="pill warm">钉钉工作台</span>
-                  <h3>上午好，林一然</h3>
-                  <p>上海醉清风健康科技股份有限公司</p>
-                </div>
+            <section class="phone-screen is-active" data-screen="entry" aria-label="钉钉工作台学习入口">
+              <div class="dingtalk-entry-card">
+                <span class="pill cool">钉钉工作台</span>
                 <img src="assets/zqf-icon-clean.png" alt="" />
+                <h3>醉清风新人入职培训</h3>
+                <p>从钉钉工作台进入学习地图，按 6 个阶段完成 21 个节点、19 个考试关卡和通关记录。</p>
+                <button class="primary-button" type="button" data-action="start-entry">进入学习</button>
               </div>
-              <div class="workbench-search">搜索应用、文档、联系人</div>
-              <div class="app-grid">
-                <button type="button"><span class="mini-icon book"></span>审批</button>
-                <button type="button"><span class="mini-icon report"></span>考勤</button>
-                <button type="button"><span class="mini-icon quiz"></span>公告</button>
-                <button type="button"><span class="mini-icon book"></span>知识库</button>
-              </div>
-              <button class="entry-app-card" type="button" data-mobile-goto="identity">
-                <img src="assets/zqf-icon-clean.png" alt="" />
-                <div>
-                  <strong>新人入职培训</strong>
-                  <span>学习地图、资料、考试与通关记录</span>
-                </div>
-                <em>进入</em>
-              </button>
-              <div class="content-card">
-                <div class="card-title">
-                  <h4>今日待办</h4>
-                  <span>2 项</span>
-                </div>
-                <div class="mini-feed">
-                  <div><strong>制度规范关卡</strong><span>今日 18:00 前完成考试</span></div>
-                  <div><strong>学习提醒</strong><span>距离培训截止还有 5 天</span></div>
-                </div>
+              <div class="entry-flow-card">
+                <div><span>1</span><strong>钉钉免登</strong><small>识别本人身份</small></div>
+                <div><span>2</span><strong>学习地图</strong><small>按顺序解锁关卡</small></div>
+                <div><span>3</span><strong>测验通关</strong><small>通过后解锁下一关</small></div>
               </div>
             </section>
 
-            <section class="phone-screen" data-screen="identity" aria-label="身份识别">
-              <div class="identity-card">
-                <img src="assets/zqf-icon-clean.png" alt="" />
+            <section class="phone-screen" data-screen="auth" aria-label="钉钉身份识别">
+              <div class="auth-card">
                 <span class="pill warm">身份识别</span>
-                <h3>已匹配你的入职培训任务</h3>
-                <p>系统通过钉钉授权识别新人身份、部门、入职批次和培训类型。</p>
+                <h3>确认学员身份</h3>
+                <p>系统将使用钉钉免登信息识别你的部门、入职批次和学习任务。</p>
+                <div class="auth-profile">
+                  <img src="assets/zqf-icon-clean.png" alt="" />
+                  <div>
+                    <strong>林一然</strong>
+                    <span>产品部 · 2026 社招第 3 批</span>
+                  </div>
+                </div>
+                <button class="primary-button" type="button" data-action="confirm-auth">确认并查看学习地图</button>
               </div>
-              <div class="profile-list">
-                <div><span>姓名</span><strong>林一然</strong></div>
-                <div><span>部门</span><strong>产品部</strong></div>
-                <div><span>入职批次</span><strong>2026 社招第 3 批</strong></div>
-                <div><span>培训类型</span><strong>社招新人通用地图</strong></div>
+              <div class="content-card auth-note">
+                <div class="card-title">
+                  <h4>进入后你会看到</h4>
+                  <span>6 阶段</span>
+                </div>
+                <p>使用说明默认可学习，后续关卡按阶段顺序解锁；岗位条件关会标明适用范围，未通过可以重试但不会解锁下一关。</p>
               </div>
-              <button class="primary-button sticky-action" type="button" data-mobile-goto="home">进入学习地图</button>
             </section>
 
             <section class="phone-screen" data-screen="home" aria-label="学员首页">
@@ -132,10 +164,10 @@
                 <div>
                   <span class="pill warm">始于 2008 · 让性更美好</span>
                   <h3>Hi，林一然</h3>
-                  <p>欢迎加入醉清风，继续完成制度规范关卡，截止 7 月 12 日。</p>
+                  <p>欢迎加入醉清风，继续完成学习生态关卡，截止 7 月 12 日。</p>
                 </div>
-                <div class="progress-ring" style="--value: 62">
-                  <span>62%</span>
+                <div class="progress-ring" style="--value: 72">
+                  <span>72%</span>
                 </div>
               </div>
 
@@ -144,9 +176,9 @@
                   <span class="mini-icon book"></span>
                   继续学习
                 </button>
-                <button type="button" data-mobile-goto="exam">
+                <button type="button" data-mobile-goto="map">
                   <span class="mini-icon quiz"></span>
-                  待考试
+                  学习地图
                 </button>
                 <button type="button" data-mobile-goto="progress">
                   <span class="mini-icon report"></span>
@@ -156,16 +188,12 @@
 
               <div class="stat-grid">
                 <div class="stat-card mint">
-                  <span>阳光</span>
+                  <span>已通关</span>
                   <strong>2/4</strong>
                 </div>
                 <div class="stat-card lemon">
-                  <span>专业</span>
+                  <span>最好成绩</span>
                   <strong>92</strong>
-                </div>
-                <div class="stat-card coral">
-                  <span>包容</span>
-                  <strong>3 项</strong>
                 </div>
               </div>
 
@@ -174,11 +202,11 @@
                   <h4>当前任务</h4>
                   <span>待考试</span>
                 </div>
-                <p>制度规范：完成 3 份必学资料后参加关卡测验。</p>
+                <p>学习生态：5 份必学资料已完成，参加阶段测验后即可通关。</p>
                 <div class="task-progress">
-                  <span style="width: 76%"></span>
+                  <span style="width: 100%"></span>
                 </div>
-                <button class="primary-button" type="button" data-mobile-goto="level">进入关卡</button>
+                <button class="primary-button" type="button" data-mobile-goto="course">继续学习</button>
               </div>
 
               <div class="lesson-list">
@@ -189,18 +217,25 @@
                     <small>已通关 · 92 分</small>
                   </div>
                 </div>
-                <div class="lesson-item active">
+                <div class="lesson-item complete">
                   <span class="lesson-dot"></span>
                   <div>
                     <strong>制度规范关卡</strong>
-                    <small>资料已完成 · 待考试</small>
+                    <small>已通关 · 88 分</small>
+                  </div>
+                </div>
+                <div class="lesson-item active">
+                  <span class="lesson-dot"></span>
+                  <div>
+                    <strong>学习生态关卡</strong>
+                    <small>资料 5/5 · 待考试</small>
                   </div>
                 </div>
                 <div class="lesson-item">
                   <span class="lesson-dot"></span>
                   <div>
-                    <strong>学习生态关卡</strong>
-                    <small>2 份资料未学习</small>
+                    <strong>入职终章</strong>
+                    <small>全部关卡完成后解锁</small>
                   </div>
                 </div>
               </div>
@@ -221,21 +256,21 @@
                   </div>
                   <span class="status-tag success">已通关</span>
                 </article>
-                <article class="checkpoint testing" data-mobile-goto="level">
+                <article class="checkpoint passed" data-mobile-goto="level">
                   <span class="checkpoint-index">02</span>
                   <div>
                     <h4>制度规范</h4>
-                    <p>4 份资料 · 等待考试</p>
+                    <p>4 份资料 · 已考试 · 已通关</p>
                   </div>
-                  <span class="status-tag warn">待考试</span>
+                  <span class="status-tag success">已通关</span>
                 </article>
-                <article class="checkpoint learning" data-mobile-goto="course">
+                <article class="checkpoint testing" data-mobile-goto="level">
                   <span class="checkpoint-index">03</span>
                   <div>
                     <h4>学习生态</h4>
-                    <p>5 份资料 · 学习中</p>
+                    <p>5 份资料 · 等待考试</p>
                   </div>
-                  <span class="status-tag info">学习中</span>
+                  <span class="status-tag warn">待考试</span>
                 </article>
                 <article class="checkpoint locked">
                   <span class="checkpoint-index">04</span>
@@ -248,11 +283,11 @@
               </div>
             </section>
 
-            <section class="phone-screen" data-screen="level" aria-label="关卡详情">
+            <section class="phone-screen" data-screen="level" aria-label="考试入口">
               <div class="course-cover level-cover">
                 <span class="pill warm">当前关卡</span>
-                <h3>制度规范关卡</h3>
-                <p>以专业和边界感为底色，完成 3 份必学资料后解锁考试。</p>
+                <h3>学习生态关卡</h3>
+                <p>了解公司学习资源、导师机制和成长路径，完成 5 份必学资料后解锁阶段测验。</p>
               </div>
               <div class="content-card">
                 <div class="card-title">
@@ -262,7 +297,7 @@
                 <div class="rule-grid">
                   <div>
                     <strong>必学资料</strong>
-                    <span>3/3 已完成</span>
+                    <span>5/5 已完成</span>
                   </div>
                   <div>
                     <strong>考试次数</strong>
@@ -276,30 +311,31 @@
               </div>
               <div class="content-card">
                 <div class="card-title">
-                  <h4>关卡任务</h4>
+                  <h4>考试入口</h4>
                   <span>待考试</span>
                 </div>
                 <div class="task-checklist">
-                  <div class="done"><span></span>阅读员工行为准则</div>
-                  <div class="done"><span></span>完成信息安全手册</div>
-                  <div class="done"><span></span>观看审批与报销流程</div>
-                  <div><span></span>参加制度规范考试</div>
+                  <div class="done"><span></span>阅读学习生态手册</div>
+                  <div class="done"><span></span>了解导师与复盘机制</div>
+                  <div class="done"><span></span>观看成长路径说明</div>
+                  <div class="done"><span></span>完成知识库入口导览</div>
+                  <div><span></span>参加学习生态阶段测验</div>
                 </div>
-                <button class="primary-button" type="button" data-mobile-goto="exam">开始考试</button>
+                <button class="primary-button" type="button" data-mobile-goto="course" hidden>返回知识库</button>
               </div>
             </section>
 
             <section class="phone-screen" data-screen="course" aria-label="学习资料">
               <div class="course-cover">
-                <span class="pill warm">制度规范</span>
-                <h3>专业从第一天开始</h3>
-                <p>必学 3/3 · 选学 1/2 · 学习进度自动保存</p>
+                <span class="pill warm">学习生态</span>
+                <h3>把成长路径走清楚</h3>
+                <p>必学 5/5 · 选学 1/2 · 学习进度自动保存</p>
               </div>
               <div class="resource-list">
                 <article class="resource-card done" data-mobile-goto="reader">
                   <span class="resource-type">图文</span>
                   <div>
-                    <h4>员工行为准则</h4>
+                    <h4>学习生态手册</h4>
                     <p>已完成 · 8 分钟</p>
                   </div>
                   <span class="check-mark"></span>
@@ -307,46 +343,64 @@
                 <article class="resource-card done" data-mobile-goto="reader">
                   <span class="resource-type">PDF</span>
                   <div>
-                    <h4>信息安全手册</h4>
+                    <h4>新人学习路径</h4>
                     <p>已完成 · 钉钉文档</p>
                   </div>
                   <span class="check-mark"></span>
                 </article>
-                <article class="resource-card active" data-mobile-goto="reader">
+                <article class="resource-card done" data-mobile-goto="reader">
                   <span class="resource-type">视频</span>
                   <div>
-                    <h4>审批与报销流程</h4>
-                    <p>学习中 · 12 分钟</p>
+                    <h4>导师与复盘机制</h4>
+                    <p>已完成 · 12 分钟</p>
                   </div>
-                  <span class="play-mark"></span>
+                  <span class="check-mark"></span>
                 </article>
-                <article class="resource-card">
+                <article class="resource-card done" data-mobile-goto="reader">
                   <span class="resource-type">链接</span>
                   <div>
-                    <h4>常用系统入口</h4>
-                    <p>选学 · 可稍后完成</p>
+                    <h4>知识库与课程入口</h4>
+                    <p>已完成 · 外部链接</p>
+                  </div>
+                  <span class="check-mark"></span>
+                </article>
+                <article class="resource-card active">
+                  <span class="resource-type">选学</span>
+                  <div>
+                    <h4>优秀新人案例</h4>
+                    <p>选学 · 不影响通关</p>
                   </div>
                   <span class="open-mark"></span>
                 </article>
               </div>
-              <button class="primary-button sticky-action" type="button" data-mobile-goto="exam">去参加考试</button>
+              <button class="primary-button sticky-action" type="button" data-mobile-goto="exam" data-toast="5 份必学资料已完成，可以参加考试">去参加考试</button>
+            </section>
+
+            <section class="phone-screen" data-screen="category" aria-label="学习单元">
+              <div class="course-cover">
+                <span class="pill warm">考试范围</span>
+                <h3>企业文化</h3>
+                <p>6 篇文档 · 选择一篇开始阅读</p>
+              </div>
+              <div class="resource-list"></div>
+              <button class="primary-button sticky-action" type="button" data-mobile-goto="course">返回知识库</button>
             </section>
 
             <section class="phone-screen" data-screen="reader" aria-label="学习资料详情">
               <div class="reader-cover">
                 <span class="resource-type">图文</span>
-                <h3>员工行为准则</h3>
+                <h3>学习生态手册</h3>
                 <p>预计 8 分钟 · 必学 · 自动记录学习完成状态</p>
               </div>
               <article class="reader-body">
                 <h4>学习目标</h4>
-                <p>了解醉清风“阳光、专业、包容”的行为要求，掌握日常沟通、资料安全和工作协同的基础规范。</p>
+                <p>了解醉清风内部学习资源、导师机制、复盘节奏和新人 30 天成长路径，知道遇到问题时去哪里找答案。</p>
                 <div class="reader-note">
                   <strong>重点提示</strong>
-                  <span>对用户、伙伴和同事保持尊重、友好与边界感，是每位新人第一天就要建立的职业习惯。</span>
+                  <span>完成必学资料后，系统会解锁学习生态阶段测验，并把学习记录同步到个人进度和后台看板。</span>
                 </div>
                 <h4>学习内容</h4>
-                <p>本资料包含企业沟通原则、信息安全要求、审批协同流程和常见违规案例。完成阅读后可返回关卡任务参加测验。</p>
+                <p>本资料包含课程入口、知识库路径、导师沟通方式、阶段复盘模板和常见学习任务说明。完成阅读后可返回关卡任务参加测验。</p>
               </article>
               <div class="reader-actions">
                 <button type="button" data-mobile-goto="course">返回资料</button>
@@ -358,7 +412,7 @@
               <div class="exam-header">
                 <div>
                   <span class="pill danger">关卡测验</span>
-                  <h3>制度规范考试</h3>
+                  <h3>学习生态测验</h3>
                 </div>
                 <span class="timer">14:28</span>
               </div>
@@ -367,59 +421,59 @@
               </div>
               <article class="question-card">
                 <small>单选题 2/5 · 20 分</small>
-                <h4>新人完成必学资料后，系统下一步应引导什么操作？</h4>
+                <h4>新人完成学习生态必学资料后，系统下一步应引导什么操作？</h4>
                 <button type="button">A. 等待 HR 线下确认</button>
-                <button class="selected" type="button">B. 参加对应关卡考试</button>
-                <button type="button">C. 直接显示整体通关</button>
-                <button type="button">D. 进入后台配置页面</button>
+                <button class="selected" type="button">B. 参加学习生态阶段测验</button>
+                <button type="button">C. 直接显示整体培训通关</button>
+                <button type="button">D. 进入运营后台配置页面</button>
               </article>
               <div class="exam-actions">
                 <button type="button">上一题</button>
-                <button class="primary-button" type="button" data-mobile-goto="result">提交试卷</button>
+                <button class="primary-button" type="button" data-mobile-goto="result" data-toast="考试已提交，通关结果已生成">提交试卷</button>
               </div>
             </section>
 
             <section class="phone-screen" data-screen="result" aria-label="通关结果">
               <div class="result-card">
                 <span class="result-medal">PASS</span>
-                <h3>制度规范已通关</h3>
-                <p>本次成绩 88 分，已达到 80 分及格线。</p>
+                <h3>学习生态已通关</h3>
+                <p>本次成绩 90 分，已达到 80 分及格线。</p>
                 <div class="score-row">
                   <div>
                     <span>最近成绩</span>
-                    <strong>88</strong>
+                    <strong>90</strong>
                   </div>
                   <div>
                     <span>最好成绩</span>
-                    <strong>92</strong>
+                    <strong>90</strong>
                   </div>
                   <div>
                     <span>考试次数</span>
-                    <strong>2</strong>
+                    <strong>1</strong>
                   </div>
                 </div>
               </div>
               <div class="content-card">
                 <div class="card-title">
                   <h4>下一步</h4>
-                  <span>学习生态</span>
+                  <span>入职终章</span>
                 </div>
-                <p>继续完成学习生态手册，了解公司内部学习资源和成长路径。</p>
-                <button class="primary-button" type="button" data-mobile-goto="map">继续下一关</button>
+                <p>继续完成入职终章综合测验，所有关卡完成后即可形成整体培训通关结果。</p>
+                <button class="primary-button" type="button" data-mobile-goto="progress">查看个人进度</button>
               </div>
             </section>
 
             <section class="phone-screen" data-screen="progress" aria-label="个人进度">
               <div class="progress-summary">
                 <div>
-                  <span class="pill warm">我的进度</span>
-                  <h3>整体完成 62%</h3>
-                  <p>已完成 2 个关卡，1 个关卡待考试，1 个关卡未开始。</p>
+                  <span class="pill warm">通关后进度</span>
+                  <h3>整体完成 78%</h3>
+                  <p>已完成 3 个关卡，入职终章未开始，培训截止前还剩 5 天。</p>
                 </div>
-                <div class="progress-ring" style="--value: 62"><span>62%</span></div>
+                <div class="progress-ring" style="--value: 78"><span>78%</span></div>
               </div>
               <div class="score-row progress-row">
-                <div><span>已完成</span><strong>2</strong></div>
+                <div><span>已完成</span><strong>3</strong></div>
                 <div><span>最高分</span><strong>92</strong></div>
                 <div><span>截止</span><strong>7/12</strong></div>
               </div>
@@ -431,21 +485,22 @@
                 <div class="record-list">
                   <div><strong>企业文化</strong><span>92 分 · 已通关 · 6 月 30 日</span></div>
                   <div><strong>制度规范</strong><span>88 分 · 已通关 · 7 月 1 日</span></div>
-                  <div><strong>学习生态</strong><span>未考试 · 学习中</span></div>
+                  <div><strong>学习生态</strong><span>90 分 · 已通关 · 7 月 1 日</span></div>
+                  <div><strong>入职终章</strong><span>未开始 · 等待解锁</span></div>
                 </div>
               </div>
             </section>
 
             <section class="phone-screen" data-screen="message" aria-label="钉钉消息提醒">
               <div class="message-head">
-                <span class="pill warm">钉钉提醒</span>
+                <span class="pill warm">钉钉提醒 · P1 预留</span>
                 <h3>学习任务通知</h3>
-                <p>培训发布、未开始、临近截止、考试未通过和通关结果均可触达。</p>
+                <p>消息提醒保留为二期能力演示，一期核心闭环仍以学习、考试、通关和进度看板为主。</p>
               </div>
               <div class="message-list">
                 <article>
-                  <strong>制度规范考试待完成</strong>
-                  <p>你已完成必学资料，请在今日 18:00 前参加考试。</p>
+                  <strong>学习生态测验待完成</strong>
+                  <p>你已完成 5 份必学资料，请在今日 18:00 前参加阶段测验。</p>
                   <button type="button" data-mobile-goto="exam">去考试</button>
                 </article>
                 <article>
@@ -454,8 +509,8 @@
                   <button type="button" data-mobile-goto="map">查看地图</button>
                 </article>
                 <article>
-                  <strong>企业文化关卡已通关</strong>
-                  <p>你的最好成绩为 92 分，学习记录已同步后台。</p>
+                  <strong>制度规范关卡已通关</strong>
+                  <p>你的最好成绩为 88 分，学习记录已同步后台。</p>
                   <button type="button" data-mobile-goto="progress">查看进度</button>
                 </article>
               </div>
@@ -469,10 +524,6 @@
               <button type="button" data-mobile-goto="map">
                 <span class="tab-map"></span>
                 地图
-              </button>
-              <button type="button" data-mobile-goto="course">
-                <span class="tab-doc"></span>
-                学习
               </button>
               <button type="button" data-mobile-goto="progress">
                 <span class="tab-chart"></span>
@@ -498,6 +549,7 @@
               <button type="button" data-admin-view="question">题库</button>
               <button type="button" data-admin-view="exam">考试</button>
               <button type="button" data-admin-view="student">学员</button>
+              <button type="button" data-admin-view="followup">跟进</button>
               <button type="button" data-admin-view="permission">权限</button>
               <button type="button" data-admin-view="notice">提醒</button>
             </div>
@@ -519,6 +571,7 @@
                 <button type="button" data-admin-view="question">题库管理</button>
                 <button type="button" data-admin-view="exam">考试配置</button>
                 <button type="button" data-admin-view="student">学员明细</button>
+                <button type="button" data-admin-view="followup">需跟进学员</button>
                 <button type="button" data-admin-view="permission">权限规则</button>
                 <button type="button" data-admin-view="notice">消息提醒</button>
               </nav>
@@ -561,6 +614,19 @@
                   </div>
                 </div>
 
+                <section class="panel content-package-panel">
+                  <div class="card-title">
+                    <h4>正式内容包</h4>
+                    <span>business_approved / formal_exam_ready</span>
+                  </div>
+                  <div class="content-package-grid">
+                    <article><span>阶段结构</span><strong>6 个阶段</strong><small>阶段 &gt; 关卡 &gt; 考试</small></article>
+                    <article><span>考试关卡</span><strong>19 个考试关卡</strong><small>21 个总关卡</small></article>
+                    <article><span>正式题库</span><strong>455 道正式题</strong><small>填空 / 单选 / 多选 / 主观</small></article>
+                    <article><span>人工评阅</span><strong>10 个关卡</strong><small>含主观题跟进风险</small></article>
+                  </div>
+                </section>
+
                 <div class="dashboard-grid">
                   <section class="panel">
                     <div class="card-title">
@@ -588,23 +654,39 @@
                   </section>
                 </div>
 
+                <section class="panel score-panel">
+                  <div class="card-title">
+                    <h4>成绩统计</h4>
+                    <span>通过率 / 平均分 / 成绩分布</span>
+                  </div>
+                  <div class="score-stat-grid">
+                    <article><span>平均分</span><strong>86</strong><small>已提交测验学员</small></article>
+                    <article><span>90 分以上</span><strong>24</strong><small>掌握优秀</small></article>
+                    <article><span>80-89 分</span><strong>38</strong><small>达到通关线</small></article>
+                    <article><span>80 分以下</span><strong>11</strong><small>建议复学或重考</small></article>
+                  </div>
+                </section>
+
                 <section class="panel table-panel">
                   <div class="card-title">
                     <h4>学员明细</h4>
                     <span>谁没学、谁没过、谁逾期</span>
                   </div>
-                  <div class="data-table">
+                  <div class="data-table learner-table">
                     <div class="table-row table-head">
-                      <span>姓名</span><span>部门</span><span>当前关卡</span><span>进度</span><span>成绩</span><span>状态</span>
+                      <span>姓名</span><span>部门</span><span>当前关卡</span><span>进度</span><span>成绩</span><span>尝试次数</span><span>最近学习</span><span>跟进</span><span>状态</span>
                     </div>
                     <div class="table-row">
-                      <span>林一然</span><span>产品部</span><span>制度规范</span><span>62%</span><span>88</span><span class="status-tag warn">待考试</span>
+                      <span>林一然</span><span>产品部</span><span>学习生态</span><span>72%</span><span>-</span><span>0</span><span>今天 10:24</span><span class="status-tag info">无需跟进</span><span class="status-tag warn">待考试</span>
                     </div>
                     <div class="table-row">
-                      <span>周明川</span><span>销售部</span><span>学习生态</span><span>81%</span><span>92</span><span class="status-tag info">学习中</span>
+                      <span>周明川</span><span>销售部</span><span>制度规范</span><span>55%</span><span>64</span><span>3</span><span>昨天 18:42</span><span class="status-tag danger">需跟进</span><span class="status-tag danger">考试未通过</span>
                     </div>
                     <div class="table-row">
-                      <span>沈知夏</span><span>交付部</span><span>终章考试</span><span>100%</span><span>96</span><span class="status-tag success">已通关</span>
+                      <span>沈知夏</span><span>交付部</span><span>终章考试</span><span>100%</span><span>96</span><span>2</span><span>今天 09:10</span><span class="status-tag success">已处理</span><span class="status-tag success">已通关</span>
+                    </div>
+                    <div class="table-row">
+                      <span>何嘉宁</span><span>职能部</span><span>企业文化</span><span>18%</span><span>-</span><span>0</span><span>3 天前</span><span class="status-tag danger">需跟进</span><span class="status-tag expired">已逾期</span>
                     </div>
                   </div>
                 </section>
@@ -675,10 +757,10 @@
                     <span>关卡顺序与通关规则</span>
                   </div>
                   <div class="admin-map-list">
-                    <article data-admin-view="checkpoint"><strong>01 企业文化</strong><span>必学 3 · 需要考试 · 80 分通关</span></article>
-                    <article data-admin-view="checkpoint"><strong>02 制度规范</strong><span>必学 4 · 需要考试 · 可重考</span></article>
-                    <article data-admin-view="checkpoint"><strong>03 学习生态</strong><span>必学 5 · 任务通关 · 记录完成</span></article>
-                    <article><strong>04 入职终章</strong><span>综合考试 · 全部关卡完成后解锁</span></article>
+                    <article data-admin-view="checkpoint"><strong>01 企业文化</strong><span>必学 3 · 需要考试 · 80 分通关 · 已通关样例</span></article>
+                    <article data-admin-view="checkpoint"><strong>02 制度规范</strong><span>必学 4 · 需要考试 · 可重考 · 已通关样例</span></article>
+                    <article data-admin-view="checkpoint"><strong>03 学习生态</strong><span>必学 5 · 需要考试 · 当前待考试</span></article>
+                    <article><strong>04 入职终章</strong><span>综合考试 · 全部关卡完成后解锁 · 未开始</span></article>
                   </div>
                 </section>
               </div>
@@ -687,24 +769,24 @@
                 <section class="panel form-panel">
                   <div class="card-title">
                     <h4>关卡编辑</h4>
-                    <span>制度规范</span>
+                    <span>学习生态</span>
                   </div>
                   <div class="editor-layout">
                     <div class="form-grid compact-form">
-                      <label>关卡名称<input value="制度规范关卡" /></label>
-                      <label>关卡顺序<input value="02" /></label>
+                      <label>关卡名称<input value="学习生态关卡" /></label>
+                      <label>关卡顺序<input value="03" /></label>
                       <label>关卡状态<select><option>启用</option><option>停用</option></select></label>
                       <label>通关规则<select><option>资料完成 + 考试通过</option><option>仅资料完成</option></select></label>
                       <label>及格分<input value="80" /></label>
                       <label>最大重考次数<input value="不限" /></label>
                     </div>
                     <div class="phone-mini-preview">
-                      <strong>制度规范关卡</strong>
-                      <span>4 份资料 · 待考试</span>
+                      <strong>学习生态关卡</strong>
+                      <span>5 份资料 · 待考试</span>
                       <div class="task-checklist">
-                        <div class="done"><span></span>员工行为准则</div>
-                        <div class="done"><span></span>信息安全手册</div>
-                        <div><span></span>制度规范考试</div>
+                        <div class="done"><span></span>学习生态手册</div>
+                        <div class="done"><span></span>导师与复盘机制</div>
+                        <div><span></span>学习生态测验</div>
                       </div>
                     </div>
                   </div>
@@ -726,8 +808,9 @@
                       <span>资料名称</span><span>类型</span><span>所属关卡</span><span>必学</span><span>状态</span>
                     </div>
                     <div class="table-row" data-modal-open="resource"><span>企业文化手册</span><span>PDF</span><span>企业文化</span><span>是</span><span>启用</span></div>
-                    <div class="table-row" data-modal-open="resource"><span>信息安全手册</span><span>PDF</span><span>制度规范</span><span>是</span><span>启用</span></div>
-                    <div class="table-row" data-modal-open="resource"><span>学习生态介绍</span><span>视频</span><span>学习生态</span><span>是</span><span>启用</span></div>
+                    <div class="table-row" data-modal-open="resource"><span>员工行为准则</span><span>图文</span><span>制度规范</span><span>是</span><span>启用</span></div>
+                    <div class="table-row" data-modal-open="resource"><span>学习生态手册</span><span>图文</span><span>学习生态</span><span>是</span><span>启用</span></div>
+                    <div class="table-row" data-modal-open="resource"><span>入职终章说明</span><span>链接</span><span>入职终章</span><span>是</span><span>启用</span></div>
                   </div>
                 </section>
               </div>
@@ -736,14 +819,19 @@
                 <section class="panel table-panel">
                   <div class="card-title">
                     <h4>题库管理</h4>
-                    <span>题目字段</span>
+                    <span>正式题库字段</span>
+                  </div>
+                  <div class="question-bank-summary">
+                    <article><span>题库状态</span><strong>formal_exam_ready</strong><small>业务签核 business_approved</small></article>
+                    <article><span>题型覆盖</span><strong>填空题 / 单选题 / 多选题 / 主观题</strong><small>19 个考试关卡均不少于 15 题</small></article>
+                    <article><span>题量</span><strong>455</strong><small>正式题库，草稿保留审计回溯</small></article>
                   </div>
                   <div class="data-table question-table">
                     <div class="table-row table-head">
                       <span>题目内容</span><span>题型</span><span>所属关卡</span><span>分值</span><span>状态</span>
                     </div>
-                    <div class="table-row" data-admin-view="exam"><span>完成必学资料后应进入什么环节？</span><span>单选</span><span>制度规范</span><span>10</span><span>启用</span></div>
-                    <div class="table-row"><span>哪些行为符合信息安全要求？</span><span>多选</span><span>制度规范</span><span>20</span><span>启用</span></div>
+                    <div class="table-row" data-admin-view="exam"><span>完成学习生态必学资料后应进入什么环节？</span><span>单选</span><span>学习生态</span><span>20</span><span>启用</span></div>
+                    <div class="table-row"><span>哪些内容属于新人学习生态资源？</span><span>多选</span><span>学习生态</span><span>20</span><span>启用</span></div>
                     <div class="table-row"><span>学习进度退出后会丢失。</span><span>判断</span><span>学习生态</span><span>10</span><span>启用</span></div>
                   </div>
                 </section>
@@ -758,7 +846,7 @@
                   <div class="exam-config-grid">
                     <div>
                       <span>考试名称</span>
-                      <strong>制度规范关卡测验</strong>
+                      <strong>学习生态关卡测验</strong>
                     </div>
                     <div>
                       <span>题目数量</span>
@@ -774,9 +862,9 @@
                     </div>
                   </div>
                   <article class="question-manage">
-                    <small>单选题 · 10 分</small>
-                    <h4>新人完成必学资料后可以进行什么操作？</h4>
-                    <p>正确答案：参加对应关卡考试。答题后展示解析，未通过可重考。</p>
+                    <small>单选题 · 20 分</small>
+                    <h4>新人完成学习生态必学资料后可以进行什么操作？</h4>
+                    <p>正确答案：参加学习生态阶段测验。答题后展示解析，未通过可重考。</p>
                   </article>
                   <div class="form-grid exam-rule-form">
                     <label>是否允许重考<select><option>允许</option><option>不允许</option></select></label>
@@ -797,13 +885,22 @@
                     <aside>
                       <strong>林一然</strong>
                       <span>产品部 · 2026 社招第 3 批</span>
-                      <div class="progress-ring" style="--value: 62"><span>62%</span></div>
+                      <div class="progress-ring" style="--value: 72"><span>72%</span></div>
+                      <div class="student-followup-note">
+                        <strong>无需跟进</strong>
+                        <span>学习节奏正常</span>
+                      </div>
                     </aside>
                     <div>
+                      <div class="student-metrics">
+                        <article><span>尝试次数</span><strong>0</strong></article>
+                        <article><span>最好成绩</span><strong>-</strong></article>
+                        <article><span>最近学习</span><strong>今天 10:24</strong></article>
+                      </div>
                       <div class="record-list">
                         <div><strong>企业文化</strong><span>已通关 · 92 分 · 6 月 30 日</span></div>
-                        <div><strong>制度规范</strong><span>待考试 · 资料 3/3 · 最近学习 10:24</span></div>
-                        <div><strong>学习生态</strong><span>学习中 · 资料 2/5</span></div>
+                        <div><strong>制度规范</strong><span>已通关 · 88 分 · 7 月 1 日</span></div>
+                        <div><strong>学习生态</strong><span>待考试 · 资料 5/5 · 最近学习 10:24</span></div>
                         <div><strong>终章考试</strong><span>未解锁</span></div>
                       </div>
                       <div class="form-actions">
@@ -811,6 +908,32 @@
                         <button class="primary-button" type="button" data-modal-open="student">查看完整记录</button>
                       </div>
                     </div>
+                  </div>
+                </section>
+              </div>
+
+              <div class="admin-view" data-view="followup">
+                <section class="panel table-panel">
+                  <div class="card-title">
+                    <h4>需跟进学员</h4>
+                    <span>多次失败 / 长时间未开始 / 关键关卡未通过 / 逾期</span>
+                  </div>
+                  <p class="panel-note">最新正式题库包含主观题，主观题会进入人工评阅；连续失败、主观题退回或人工评阅超时都应进入需跟进状态。</p>
+                  <div class="followup-list">
+                    <article>
+                      <div>
+                        <strong>周明川</strong>
+                        <p>多次失败：制度规范测验 3 次未达 80 分</p>
+                      </div>
+                      <span class="status-tag danger">需跟进</span>
+                    </article>
+                    <article>
+                      <div>
+                        <strong>何嘉宁</strong>
+                        <p>逾期且长时间未开始：企业文化关卡停留 3 天</p>
+                      </div>
+                      <span class="status-tag expired">已逾期</span>
+                    </article>
                   </div>
                 </section>
               </div>
@@ -846,8 +969,9 @@
                 <section class="panel">
                   <div class="card-title">
                     <h4>钉钉消息提醒</h4>
-                    <span>P1 能力预留</span>
+                    <span>P1 预留，不纳入一期验收</span>
                   </div>
+                  <p class="panel-note">一期原型只展示触达场景和配置位置，真实钉钉消息推送在后续接口核对后接入。</p>
                   <div class="notice-list">
                     <article>
                       <div>
@@ -889,10 +1013,10 @@
         <div class="modal-card">
           <button class="modal-close" type="button" data-modal-close aria-label="关闭"></button>
           <span class="pill warm">资料编辑</span>
-          <h3>信息安全手册</h3>
+          <h3>学习生态手册</h3>
           <div class="form-grid">
-            <label>资料类型<select><option>PDF</option><option>图文</option><option>视频</option><option>链接</option></select></label>
-            <label>所属关卡<select><option>制度规范</option><option>企业文化</option></select></label>
+            <label>资料类型<select><option>图文</option><option>PDF</option><option>视频</option><option>链接</option></select></label>
+            <label>所属关卡<select><option>学习生态</option><option>制度规范</option><option>企业文化</option></select></label>
             <label>是否必学<select><option>是</option><option>否</option></select></label>
             <label>状态<select><option>启用</option><option>停用</option></select></label>
           </div>
@@ -906,9 +1030,9 @@
           <span class="pill warm">学员完整记录</span>
           <h3>林一然 · 学习记录</h3>
           <div class="record-list">
-            <div><strong>员工行为准则</strong><span>已完成 · 8 分钟 · 2026-06-30 10:24</span></div>
-            <div><strong>信息安全手册</strong><span>已完成 · PDF · 2026-06-30 11:06</span></div>
-            <div><strong>制度规范考试</strong><span>88 分 · 通过 · 第 2 次考试</span></div>
+            <div><strong>学习生态手册</strong><span>已完成 · 8 分钟 · 2026-07-01 10:24</span></div>
+            <div><strong>导师与复盘机制</strong><span>已完成 · 视频 · 2026-07-01 11:06</span></div>
+            <div><strong>学习生态测验</strong><span>待考试 · 必学资料 5/5 已完成</span></div>
           </div>
         </div>
       </div>
