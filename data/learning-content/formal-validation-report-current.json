@@ -1,0 +1,145 @@
+{
+  "validatedAt": "2026-07-01T06:59:42.012Z",
+  "mapVersion": "2026-07-01.learning-pass-manual.formal.v1",
+  "questionBankVersion": "2026-07-01.learning-pass-question-bank.formal.v1",
+  "questionBankStatus": "formal_exam_ready",
+  "expectedSignoff": "business_approved",
+  "examCheckpointCount": 19,
+  "totalQuestionCount": 455,
+  "status": "passed",
+  "byCheckpoint": {
+    "lianqi-company-profile": {
+      "total": 15,
+      "fill_blank": 6,
+      "single_choice": 6,
+      "multiple_choice": 3,
+      "subjective": 0
+    },
+    "lianqi-brand-overview": {
+      "total": 15,
+      "fill_blank": 6,
+      "single_choice": 6,
+      "multiple_choice": 3,
+      "subjective": 0
+    },
+    "lianqi-development-history": {
+      "total": 15,
+      "fill_blank": 6,
+      "single_choice": 6,
+      "multiple_choice": 3,
+      "subjective": 0
+    },
+    "lianqi-culture": {
+      "total": 24,
+      "fill_blank": 9,
+      "single_choice": 9,
+      "multiple_choice": 4,
+      "subjective": 2
+    },
+    "zhuji-proactive": {
+      "total": 20,
+      "fill_blank": 8,
+      "single_choice": 8,
+      "multiple_choice": 4,
+      "subjective": 0
+    },
+    "zhuji-passion": {
+      "total": 20,
+      "fill_blank": 8,
+      "single_choice": 8,
+      "multiple_choice": 4,
+      "subjective": 0
+    },
+    "zhuji-structured-thinking": {
+      "total": 15,
+      "fill_blank": 6,
+      "single_choice": 6,
+      "multiple_choice": 3,
+      "subjective": 0
+    },
+    "zhuji-personal-efficiency": {
+      "total": 20,
+      "fill_blank": 8,
+      "single_choice": 8,
+      "multiple_choice": 4,
+      "subjective": 0
+    },
+    "zhuji-customer-service": {
+      "total": 32,
+      "fill_blank": 12,
+      "single_choice": 12,
+      "multiple_choice": 6,
+      "subjective": 2
+    },
+    "zhuji-operations": {
+      "total": 32,
+      "fill_blank": 12,
+      "single_choice": 12,
+      "multiple_choice": 6,
+      "subjective": 2
+    },
+    "jindan-business-system": {
+      "total": 32,
+      "fill_blank": 12,
+      "single_choice": 12,
+      "multiple_choice": 6,
+      "subjective": 2
+    },
+    "jindan-culture-subtle": {
+      "total": 32,
+      "fill_blank": 12,
+      "single_choice": 12,
+      "multiple_choice": 6,
+      "subjective": 2
+    },
+    "jindan-org-development": {
+      "total": 20,
+      "fill_blank": 8,
+      "single_choice": 8,
+      "multiple_choice": 4,
+      "subjective": 0
+    },
+    "jindan-product-business": {
+      "total": 32,
+      "fill_blank": 12,
+      "single_choice": 12,
+      "multiple_choice": 6,
+      "subjective": 2
+    },
+    "jindan-management": {
+      "total": 24,
+      "fill_blank": 9,
+      "single_choice": 9,
+      "multiple_choice": 6,
+      "subjective": 0
+    },
+    "jindan-user-first": {
+      "total": 32,
+      "fill_blank": 12,
+      "single_choice": 12,
+      "multiple_choice": 6,
+      "subjective": 2
+    },
+    "yuanying-effective-manager": {
+      "total": 25,
+      "fill_blank": 10,
+      "single_choice": 10,
+      "multiple_choice": 3,
+      "subjective": 2
+    },
+    "yuanying-good-to-great": {
+      "total": 25,
+      "fill_blank": 10,
+      "single_choice": 10,
+      "multiple_choice": 3,
+      "subjective": 2
+    },
+    "yuanying-built-to-last": {
+      "total": 25,
+      "fill_blank": 10,
+      "single_choice": 10,
+      "multiple_choice": 4,
+      "subjective": 1
+    }
+  }
+}
